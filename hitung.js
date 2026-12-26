@@ -5,9 +5,9 @@ function jarak(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)
  return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y));}
 var BAKU={dekat:5,sedang:15,bJarak:1,bRiwayat:1};
 var TINGKAT={
- tinggi:{teks:"Kerawanan awal lebih tinggi",pendek:"Lebih tinggi",warna:"#A93226"},
- sedang:{teks:"Kerawanan awal sedang",pendek:"Sedang",warna:"#D98E04"},
- kurang:{teks:"Data belum cukup",pendek:"Data belum cukup",warna:"#8C999D"}};
+ tinggi:{teks:"Kerawanan awal lebih tinggi",pendek:"Lebih tinggi",warna:"#D3412E"},
+ sedang:{teks:"Kerawanan awal sedang",pendek:"Sedang",warna:"#F2A31B"},
+ kurang:{teks:"Data belum cukup",pendek:"Data belum cukup",warna:"#93A5AA"}};
 // Skor satu titik. kode = kode kecamatan Bangkalan ("01".."18").
 function skor(lat,lng,kode,kejadian,tetangga,o){
  o=o||BAKU; var terdekat=null,jk=Infinity,riw=0;
@@ -25,9 +25,9 @@ function dalamPoligon(lat,lng,geom){
    if((a[1]>lat)!==(b[1]>lat)&&lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])masuk=!masuk;}});return masuk;});}
 // ---- Algoritma rekomendasi (5 langkah) ----
 var REK={
- tunda:{teks:"Tunda pengeboran",pendek:"Tunda",warna:"#A93226",arti:"Minta kajian ahli dulu dan pakai sumber air lain."},
- survei:{teks:"Survei geologi dulu",pendek:"Survei dulu",warna:"#D98E04",arti:"Jangan mengebor sebelum ada pemeriksaan bawah tanah."},
- konsultasi:{teks:"Konsultasi dulu",pendek:"Konsultasi",warna:"#2F7F95",arti:"Data belum menunjukkan kerawanan tinggi, tetap konsultasi dengan pemerintah desa dan ESDM."}};
+ tunda:{teks:"Tunda pengeboran",pendek:"Tunda",warna:"#D3412E",arti:"Minta kajian ahli dulu dan pakai sumber air lain."},
+ survei:{teks:"Survei geologi dulu",pendek:"Survei dulu",warna:"#F2A31B",arti:"Jangan mengebor sebelum ada pemeriksaan bawah tanah."},
+ konsultasi:{teks:"Konsultasi dulu",pendek:"Konsultasi",warna:"#239A95",arti:"Data belum menunjukkan kerawanan tinggi, tetap konsultasi dengan pemerintah desa dan ESDM."}};
 function jarakGaris(lat,lng,garis){var kx=111.32*Math.cos(lat*Math.PI/180),ky=110.57,m=Infinity;
  for(var i=1;i<garis.length;i++){var ax=(garis[i-1][1]-lng)*kx,ay=(garis[i-1][0]-lat)*ky,bx=(garis[i][1]-lng)*kx,by=(garis[i][0]-lat)*ky,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy));}return m;}
 function geologi(lat,lng,g){var f=g.geo.features.filter(function(x){return dalamPoligon(lat,lng,x.geometry);})[0],p=null,j=Infinity;

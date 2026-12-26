@@ -1,0 +1,8 @@
+// Menyimpan halaman supaya web tetap terbuka tanpa sinyal. Internet selalu didahulukan.
+var NAMA="hydrosafe-7",ISI=["./", "air.html", "air.js?v=7", "cek.js?v=7", "cuaca.html", "cuaca.js?v=7", "data-desa.js?v=7", "data-geologi.js?v=7", "data-kejadian.js?v=7", "data-wilayah.js?v=7", "gaya.css?v=7", "hitung.js?v=7", "huruf-jakarta.woff2", "ikon-192.png", "ikon-512.png", "ikon.js?v=7", "index.html", "kalkulator.html", "kalkulator.js?v=7", "lapor.html", "lapor.js?v=7", "leaflet.css", "leaflet.js", "manifest.webmanifest", "metode.html", "metode.js?v=7", "pengaturan.js?v=7", "peta.html", "peta.js?v=7", "sumur.html", "sumur.js?v=7", "umum.js?v=7"];
+self.addEventListener("install",function(e){e.waitUntil(caches.open(NAMA).then(function(c){return c.addAll(ISI)}).then(function(){return self.skipWaiting()}))});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("hydrosafe-")===0&&x!==NAMA}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
+ var simpan=function(){return caches.open(NAMA).then(function(c){return c.match(r,{ignoreSearch:r.mode==="navigate"})})};
+ e.respondWith(new Promise(function(ok,gagal){var t=setTimeout(function(){simpan().then(function(x){if(x)ok(x)})},4000);
+  fetch(r).then(function(x){clearTimeout(t);if(x.ok&&!new URL(r.url).search.match(/desa=|lat=/)){var y=x.clone();caches.open(NAMA).then(function(c){c.put(r,y)})}ok(x)},function(){clearTimeout(t);simpan().then(function(x){x?ok(x):gagal(new Error("tanpa sinyal"))})})}))});

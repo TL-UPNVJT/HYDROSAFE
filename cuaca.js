@@ -5,7 +5,7 @@ var f=function(n,d){return n.toLocaleString("id-ID",{maximumFractionDigits:d||0}
 var ambil=function(k){try{return JSON.parse(localStorage.getItem("hs-"+k))}catch(e){return null}},simpan=function(k,v){try{localStorage.setItem("hs-"+k,JSON.stringify(v))}catch(e){}};
 var aman=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 // Kategori hujan harian BMKG (mm per hari)
-var KAT=[[.5,"Tidak hujan","#D9E0E2"],[20,"Ringan","#9CCBDD"],[50,"Sedang","#4C9DBB"],[100,"Lebat","#0B6A88"],[150,"Sangat lebat","#084658"],[1e9,"Ekstrem","#3A1748"]];
+var KAT=[[.5,"Tidak hujan","#D9E0E2"],[20,"Ringan","#9ADCE0"],[50,"Sedang","#3FAFBC"],[100,"Lebat","#0E7C95"],[150,"Sangat lebat","#0A4A5E"],[1e9,"Ekstrem","#3A1748"]];
 var kat=function(v){return KAT.filter(function(k){return v<k[0]})[0]};
 var tglJkt=function(g){return new Date(Date.now()+g*86400000).toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})};
 var nama=function(t,p){return new Date(t+"T12:00:00").toLocaleDateString("id-ID",p?{day:"numeric",month:"short"}:{weekday:"long",day:"numeric",month:"long"})};
@@ -51,7 +51,7 @@ function grafik(){var kini=tglJkt(0),n=D.tgl.length,mx=Math.max(20,Math.max.appl
 function muatBMKG(d){var n=++no,kode="35.26."+d[1]+"."+d[4];$("judulbmkg").textContent="Prakiraan BMKG tiap 3 jam di "+d[0];$("bmkg").innerHTML="<p>Memuat prakiraan...</p>";
  json("https://www.bmkg.go.id/publik/cuaca/"+kode).then(function(x){if(n!==no)return;var g={},kini=Date.now()-1.5*JAM;
   x.data[0].cuaca.forEach(function(h){h.forEach(function(c){if(Date.parse(c.datetime)<kini||typeof c.t!=="number")return;var t=c.local_datetime.slice(0,10);(g[t]=g[t]||[]).push(c)})});var k=Object.keys(g).sort();if(!k.length)throw Error("kosong");
-  $("bmkg").innerHTML=k.map(function(t){return"<h3>"+nama(t)+'</h3><div class="jam" tabindex="0" role="group" aria-label="'+nama(t)+'">'+g[t].map(function(c){var h=/hujan|petir/i.test(c.weather_desc);return'<div'+(h?' class="basah"':"")+"><span>"+c.local_datetime.slice(11,16).replace(":",".")+"</span><b>"+aman(c.weather_desc)+"</b><span>"+f(c.t)+"°C, lembap "+f(c.hu)+"%</span></div>"}).join("")+"</div>"}).join("")+'<p class="bantu">Sumber: BMKG. Kotak biru berarti ada hujan. BMKG tidak memberi jumlah milimeternya di data ini.</p>'
+  $("bmkg").innerHTML=k.map(function(t){return"<h3>"+nama(t)+'</h3><div class="jam" tabindex="0" role="group" aria-label="'+nama(t)+'">'+g[t].map(function(c){var h=/hujan|petir/i.test(c.weather_desc);return'<div'+(h?' class="basah"':"")+">"+ikon(/petir/i.test(c.weather_desc)?"cloud-lightning":h?"cloud-rain":/kabur|kabut/i.test(c.weather_desc)?"cloud-fog":/cerah berawan/i.test(c.weather_desc)?"cloud-sun":/cerah/i.test(c.weather_desc)?"sun":"cloud")+"<span>"+c.local_datetime.slice(11,16).replace(":",".")+"</span><b>"+aman(c.weather_desc)+"</b><span>"+f(c.t)+"°C</span><span>lembap "+f(c.hu)+"%</span></div>"}).join("")+"</div>"}).join("")+'<p class="bantu">Sumber: BMKG. Kotak biru berarti ada hujan. BMKG tidak memberi jumlah milimeternya di data ini.</p>'
  }).catch(function(){if(n===no)$("bmkg").innerHTML='<p>Prakiraan BMKG sedang tidak bisa dimuat. Buka langsung di <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca">situs BMKG</a>.</p>'})}
 ganti();
 $("legenda").innerHTML=KAT.map(function(k,i){return'<li><span class="kotak" style="background:'+k[2]+'"></span>'+k[1]+(i===0?" (di bawah 0,5 mm)":i===5?" (150 mm ke atas)":" ("+(i===1?"0,5":KAT[i-1][0])+"-"+k[0]+" mm)")+"</li>"}).join("");
@@ -67,5 +67,6 @@ function warnai(){if(!peta)return;semuaP.then(function(s){var t=tglJkt(hari),i=s
   $("petainfo").textContent="Perkiraan jumlah hujan "+nama(t)+". Tekan kecamatan untuk mengganti pilihan."}).catch(function(){if(!zona)zona=L.geoJSON(HS_KEC,{interactive:false,style:{color:"#0B6A88",weight:2,fill:false}}).addTo(peta);$("petainfo").textContent="Warna hujan sedang tidak bisa dimuat. Coba lagi nanti. Prakiraan BMKG di atas tidak bergantung pada sumber ini."})}
 warnai();
 $("hari").onclick=function(e){var b=e.target.closest("button");if(!b)return;hari=+b.dataset.h;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});warnai()};
+document.addEventListener("tampil",function(e){if(e.detail==="harian"&&D)grafik();if(e.detail==="petahujan"&&peta){peta.invalidateSize();peta.fitBounds(L.geoJSON(HS_KEC).getBounds(),{padding:[4,4],animate:false})}});
 var lw=innerWidth;addEventListener("resize",function(){if(innerWidth!==lw){lw=innerWidth;if(D)grafik()}});
 })();

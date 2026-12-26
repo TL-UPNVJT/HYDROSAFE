@@ -20,9 +20,9 @@ function gambar(){var t=TAHAP[S.t];document.querySelectorAll("#tahap button").fo
 $("isi").onchange=function(e){var x=e.target,a=x.dataset.j==="tanda"?tanda[S.t]:S.siap[S.t],n=+x.dataset.n,i=a.indexOf(n);if(x.checked&&i<0)a.push(n);if(!x.checked&&i>=0)a.splice(i,1);simpan("sumur",S);putus();
  if(x.dataset.j==="tanda"&&x.checked)$("putusan").scrollIntoView({block:"nearest"})};
 function putus(){var t=TAHAP[S.t],b=t.stop||STOP,k=t.siap.filter(function(_,i){return S.siap[S.t].indexOf(i)<0});
- $("putusan").innerHTML=tanda[S.t].length?'<div class="hasil tinggi"><h2>'+b.judul+"</h2><ol>"+b.langkah.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol></div>":
+ $("putusan").innerHTML=tanda[S.t].length?'<div class="hasil tinggi"><h2>'+b.judul+"</h2><ol>"+b.langkah.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol></div>"+(window.U?'<p><button type="button" class="kedua" data-baca="#putusan .hasil" hidden>'+ikon("volume-2")+"Dengarkan</button></p>":""):
  k.length?'<div class="hasil sedang"><h2>'+(S.t===3?"Perlu dilengkapi":"Tunda dulu")+"</h2><p>"+k.length+" dari "+t.siap.length+" hal belum siap:</p><ul>"+k.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div>":
- '<div class="hasil cukup"><h2>Daftar tahap ini lengkap</h2><p>'+(S.t<3?"Bicarakan hasilnya dengan juru bor sebelum melanjutkan.":"Teruskan pemeriksaan rutin.")+" Ini bukan jaminan bebas gas. Berhenti begitu satu tanda bahaya muncul.</p></div>"}
+ '<div class="hasil cukup"><h2>Daftar tahap ini lengkap</h2><p>'+(S.t<3?"Bicarakan hasilnya dengan juru bor sebelum melanjutkan.":"Teruskan pemeriksaan rutin.")+" Ini bukan jaminan bebas gas. Berhenti begitu satu tanda bahaya muncul.</p></div>";if(window.U)U.siapBaca()}
 gambar();
 // ---- Catatan sumur ----
 var KON=["Normal","Air keruh","Ada gelembung","Ada bau gas atau minyak","Air hangat atau lumpur keluar sendiri","Suara gemuruh atau desis"];

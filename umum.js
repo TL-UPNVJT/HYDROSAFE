@@ -45,6 +45,20 @@ U.peta=function(id,o){var m=L.map(id,Object.assign({scrollWheelZoom:false,zoomSn
 U.google=function(lat,lng){return"https://www.google.com/maps/search/?api=1&query="+lat.toFixed(5)+","+lng.toFixed(5)};
 U.lokasi=function(ok,gagal){if(!navigator.geolocation)return gagal("Perangkat ini tidak mendukung lokasi.");navigator.geolocation.getCurrentPosition(function(p){ok(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},function(){gagal("Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau pilih desa dari daftar.")},{timeout:15000,enableHighAccuracy:true})};
 U.warnaRek=function(){var DT=U.DT();return g.HS_DESA.map(function(d){return HS.analisis(d[2],d[3],d[1],DT)})};
+// ---- Bacakan teks dengan suara Indonesia yang ada di perangkat
+var suara=null;function cariSuara(){suara=speechSynthesis.getVoices().filter(function(v){return/^(id|in)([-_]|$)/i.test(v.lang)})[0]||null;document.querySelectorAll("[data-baca]").forEach(function(b){b.hidden=!suara})}
+if(g.speechSynthesis){cariSuara();speechSynthesis.onvoiceschanged=cariSuara}
+U.siapBaca=function(){if(g.speechSynthesis)cariSuara()};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-baca]");if(!b||!suara)return;if(speechSynthesis.speaking){speechSynthesis.cancel();return}var u=new SpeechSynthesisUtterance(document.querySelector(b.dataset.baca).innerText.replace(/\n+/g,". "));u.voice=suara;u.lang=suara.lang;u.rate=.92;speechSynthesis.speak(u)});
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+// ---- Tab: hanya satu bagian halaman yang tampil
+var bg=[].slice.call(document.querySelectorAll("main [data-tab]")),bar=null;
+U.buka=function(id,gulir){if(!bar||!bg.some(function(x){return x.id===id}))return;bg.forEach(function(x){x.hidden=x.id!==id});bar.querySelectorAll("button").forEach(function(b){var y=b.dataset.k===id;b.setAttribute("aria-pressed",y);if(y)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2});document.dispatchEvent(new CustomEvent("tampil",{detail:id}));if(gulir)bar.scrollIntoView({block:"start"})};
+if(bg.length){bar=document.createElement("div");bar.className="tabbagian";bar.innerHTML='<div class="lebar" role="group" aria-label="Pilih bagian halaman">'+bg.map(function(x){return'<button type="button" data-k="'+x.id+'">'+x.dataset.tab+"</button>"}).join("")+"</div>";bg[0].parentNode.insertBefore(bar,bg[0]);
+ bar.onclick=function(e){var b=e.target.closest("button");if(b){history.replaceState(null,"","#"+b.dataset.k);U.buka(b.dataset.k,bar.getBoundingClientRect().top<70)}};
+ var dariHash=function(gulir){var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),x=t&&t.closest("[data-tab]");U.buka(x?x.id:bg[0].id,!!x&&gulir);return!!x};
+ addEventListener("hashchange",function(){dariHash(true)});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)dariHash(true)});
+ dariHash(false);addEventListener("load",function(){if(location.hash)dariHash(true)})}
 g.U=U;
 // Menu di layar kecil
 document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("tombolmenu"),n=document.getElementById("menu");if(b)b.onclick=function(){var x=n.classList.toggle("buka");b.setAttribute("aria-expanded",x)}});
