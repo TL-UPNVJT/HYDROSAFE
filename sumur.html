@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendamping sumur bor: HYDROSAFE</title><meta name="description" content="Daftar periksa sumur bor dari rencana sampai dipakai, tanda berhenti, dan catatan sumur untuk warga.">
+<link rel="stylesheet" href="gaya.css?v=3"></head><body>
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html">Cek lokasi</a><a href="sumur.html" aria-current="page">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
+<main><div class="lebar pembuka"><h1>Dampingi sumurmu dari rencana sampai dipakai</h1><p>Pilih tahapnya, lalu periksa bersama juru bor. Daftar ini disusun dari dugaan penyebab kejadian di Sendang Dajah yang <a href="#dugaan">belum terbukti</a>, jadi bukan pengganti ahli.</p></div>
+<div class="lebar"><div class="pilihan" id="tahap" role="group" aria-label="Pilih tahap sumur"></div>
+<div class="periksa"><div id="isi"></div><div id="putusan" aria-live="polite"></div></div></div>
+<section class="pita" style="margin-top:30px"><div class="lebar"><h2>Catatan sumur</h2><p>Catat kondisi sumur secara rutin supaya perubahan cepat terlihat. Catatan hanya tersimpan di perangkat ini dan <strong>tidak otomatis terkirim</strong> ke siapa pun. Jangan menulis nama, nomor telepon, atau alamat.</p>
+<form id="form" class="dua">
+<div><label for="tgl">Tanggal</label><input id="tgl" type="date" required></div>
+<div><label for="dalam">Kedalaman bor (m)</label><input id="dalam" type="number" min="0" max="500" step="0.1" inputmode="decimal"></div>
+<div><label for="muka">Muka air dari permukaan tanah (m)</label><input id="muka" type="number" min="0" max="500" step="0.1" inputmode="decimal"></div>
+<div><label for="kondisi">Kondisi</label><select id="kondisi"></select></div>
+<div class="penuh"><label for="ket">Keterangan (boleh kosong)</label><input id="ket" type="text" maxlength="160" placeholder="Contoh: tanah berubah menjadi lempung abu-abu"></div>
+<div><button type="submit">Simpan catatan</button></div></form>
+<div id="pesan" role="status"></div><div id="ringkas"></div><div class="tabel" id="daftar"></div>
+<div class="pilihan" id="aksi" hidden><button type="button" id="unduh">Unduh catatan (CSV)</button><button type="button" id="hapus">Hapus semua</button></div></div></section>
+<section><div class="lebar"><h2>Kalau pengeboran ditunda, airnya dari mana?</h2><ul><li><a href="kalkulator.html">Hitung ukuran tandon</a> supaya air hujan cukup untuk minum dan memasak.</li><li><a href="cuaca.html">Pantau hujan</a> untuk tahu kapan tandon bisa diisi.</li><li>Tanyakan sambungan air perpipaan kepada pemerintah desa atau perusahaan air daerah.</li><li>Saat kekeringan, ajukan bantuan air bersih lewat pemerintah desa ke BPBD Bangkalan.</li></ul></div></section>
+<section class="pita" id="dugaan"><div class="lebar"><h2>Dugaan penyebab dan cara kami memakainya</h2><p>Semua baris di bawah masih perlu diteliti. Kami memakainya sebagai alasan berhati-hati, bukan sebagai kesimpulan.</p>
+<div class="tabel"><table><thead><tr><th>Dugaan</th><th>Yang sudah diketahui</th><th>Yang belum terbukti</th><th>Menjadi langkah</th></tr></thead><tbody>
+<tr><td><strong>Ada kantong gas di bawah tanah</strong></td><td>Ahli geologi menduga bor menembus kantong gas (<a href="https://mediajatim.com/2026/12/14/semburan-api-di-bangkalan-belum-teratasi-diameter-sumur-bor-melebar-hingga-3-meter/">Media Jatim</a>).</td><td>Letak, ukuran, dan tekanannya</td><td>Cek lokasi dan minta survei bawah tanah</td></tr>
+<tr><td><strong>Gas naik dari lapisan dalam lewat rekahan</strong></td><td>Peneliti BRIN menduga gas termogenik, yang dapat terbentuk lebih dari 2 km di bawah tanah (<a href="https://inet.detik.com/science/d-8788617/anomali-sumur-berapi-bangkalan-diduga-mengandung-gas-dari-kedalaman-2-km">detikInet</a>). ESDM Jatim menduga gas rawa.</td><td>Jenis gas dan jalur naiknya. Perlu uji kimia.</td><td>Sumur dangkal tetap diperiksa</td></tr>
+<tr><td><strong>Tekanan air turun saat dikuras</strong></td><td>Pompa dipasang sampai 88 meter pada 23 November, sehari sebelum semburan (<a href="https://surabaya.kompas.com/read/2026/11/27/081840378/kronologi-lengkap-sumur-bor-sedalam-130-meter-di-bangkalan-menyemburkan-api">Kompas.com</a>). Secara umum, memompa sumur menurunkan tekanan dan melepaskan gas dari air (<a href="https://www1.agric.gov.ab.ca/$Department/deptdocs.nsf/all/agdex10840">Pemerintah Alberta</a>).</td><td>Apakah ini pemicu di Sendang Dajah</td><td>Tahap menguras punya daftar periksa sendiri</td></tr>
+<tr><td><strong>Tidak ada alat deteksi dan pencegah semburan</strong></td><td>Belum kami temukan laporan resmi tentang alat yang dipakai di sumur itu.</td><td>Apakah alat bisa mencegah kejadian ini</td><td>Tanyakan alat dan rencana berhenti kepada juru bor</td></tr>
+<tr><td><strong>Gas tersulut percikan api</strong></td><td>Metana dapat terbakar pada kadar 5-15 persen di udara (<a href="https://pubs.usgs.gov/fs/2006/3011">USGS</a>).</td><td>Sumber api di Sendang Dajah</td><td>Jauhkan semua sumber api</td></tr></tbody></table></div></div></section></main>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, dan Badan Geologi. Daftar periksa ini belum ditinjau ahli pengeboran.</p><p>Pembuat: Zihda Sofa. Versi 3, data per 26 Desember 2026.</p></div></footer>
+<script src="sumur.js?v=3"></script></body></html>
