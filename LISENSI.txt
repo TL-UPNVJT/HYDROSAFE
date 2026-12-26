@@ -2,7 +2,8 @@ HYDROSAFE memakai bahan terbuka berikut.
 
 1. Leaflet 1.9.4, lisensi BSD 2-Clause
 2. Huruf Barlow, lisensi SIL OFL 1.1
-3. Batas wilayah cahyadsn/wilayah_boundaries, lisensi MIT:
+3. Data geologi, akuifer, dan patahan: Badan Geologi, Kementerian ESDM (geoportal.esdm.go.id). Indeks bahaya: InaRISK BNPB. Cuaca dan gempa: BMKG.
+4. Batas wilayah cahyadsn/wilayah_boundaries, lisensi MIT:
 
 MIT License
 

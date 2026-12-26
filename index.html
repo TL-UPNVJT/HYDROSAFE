@@ -1,35 +1,24 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HYDROSAFE: cek kerawanan gas sebelum mengebor sumur di Bangkalan</title>
-<meta name="description" content="Cek tingkat kerawanan awal gas, titik kejadian 2026, dan tanda bahaya pengeboran sumur di Bangkalan.">
-<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=3"></head><body>
-<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html" aria-current="page">Cek lokasi</a><a href="sumur.html">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
-<main>
-<div class="lebar pembuka"><h1>Cek dulu sebelum mengebor sumur di Bangkalan</h1><p>Lihat seberapa dekat desamu dengan kejadian keluarnya gas atau minyak dari sumur bor sepanjang 2026. Hasilnya adalah tingkat kerawanan awal, bukan ramalan ledakan.</p></div>
-<div class="lebar cek">
- <div class="f isian">
-  <div><label for="kec">Kecamatan</label><select id="kec"><option value="">Pilih kecamatan</option></select></div>
-  <div><label for="desa">Desa atau kelurahan</label><select id="desa" disabled><option value="">Pilih kecamatan dulu</option></select></div>
-  <div><label for="dalam">Rencana kedalaman bor (meter, boleh kosong)</label><input id="dalam" type="number" inputmode="numeric" min="1" max="500" placeholder="Contoh: 60"></div>
-  <div><button id="gps" class="kedua" type="button">Pakai lokasi saya</button><p class="bantu" id="gpsinfo">Lokasi hanya dihitung di perangkatmu, tidak dikirim ke pembuat web. Kamu juga bisa menekan peta.</p></div>
- </div>
- <div class="p"><div id="peta" role="application" aria-label="Peta tingkat kerawanan awal per kecamatan"></div>
-  <ul class="legenda"><li><span class="kotak" style="background:#A93226"></span>Kerawanan awal lebih tinggi</li><li><span class="kotak" style="background:#D98E04"></span>Kerawanan awal sedang</li><li><span class="kotak" style="background:#8C999D"></span>Data belum cukup</li><li><span class="bulat" style="background:#10323A"></span>Kejadian gas atau minyak</li><li><span class="bulat" style="background:#fff"></span>Semburan air tanpa gas</li></ul>
-  <p class="bantu" id="petainfo">Warna dihitung dari titik tengah kecamatan. Hasil cek per desa bisa berbeda.</p></div>
- <div class="h" id="hasil" aria-live="polite"><div class="hasil"><h2>Pilih desamu</h2><p>Hasil cek dan alasannya akan muncul di sini.</p></div></div>
- <div class="p2"><h2>Di kedalaman berapa gas pernah keluar?</h2><div id="log"></div><p class="bantu">Kedalaman menurut laporan media, 2026. Gas pernah keluar pada 20 meter, jadi sumur dangkal pun belum tentu bebas gas.</p></div>
-</div>
-<section class="pita" style="margin-top:30px"><div class="lebar">
- <h2>Sedang mengebor? Periksa tanda bahaya</h2><p>Tandai yang kamu lihat, dengar, atau cium di lokasi. Tanda ini dilaporkan pada kejadian di Madura tahun 2026.</p>
- <div class="centang" id="tanda">
- <label><input type="checkbox">Bau gas, belerang, atau minyak dari lubang bor</label>
- <label><input type="checkbox">Air bergelembung, berdesis, atau bergemuruh</label>
- <label><input type="checkbox">Air hangat atau lumpur menyembur sendiri</label>
- <label><input type="checkbox">Cairan berminyak keluar dari lubang</label></div>
- <div id="bahaya" role="alert"></div>
- <p><strong>Jangan menyulut api untuk mengetes gas.</strong> <a href="sumur.html">Daftar periksa tiap tahap</a> tersedia di halaman Sumur. Metana sendiri tidak berbau, jadi tidak ada bau bukan berarti tidak ada gas. Di Sendang Dajah, air hangat dan lumpur keluar dua hari sebelum api muncul.</p>
-</div></section>
-<section><div class="lebar"><h2>Titik kejadian sepanjang 2026</h2><p>Daftar ini disusun dari laporan media sampai 26 Desember 2026 dan mungkin belum lengkap. Titik di peta adalah titik tengah desa, bukan rumah warga.</p><div class="kejadian" id="daftar"></div></div></section>
-</main>
-<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, dan Badan Geologi. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Pembuat: Zihda Sofa. Versi 3, data per 26 Desember 2026.</p></div></footer>
-<script src="leaflet.js"></script><script src="data-wilayah.js?v=3"></script><script src="data-kejadian.js?v=3"></script><script src="hitung.js?v=3"></script><script src="cek.js?v=3"></script></body></html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10323A">
+<title>HYDROSAFE: analisis kondisi desa sebelum mengebor sumur di Bangkalan</title><meta name="description" content="Rekomendasi per desa dari data ESDM, BNPB, BMKG, dan kejadian gas 2026 di Bangkalan.">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=4"></head><body class="h-index">
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><button type="button" id="tombolmenu" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Menu utama"><a href="index.html" aria-current="page">Analisis</a><a href="peta.html">Peta</a><a href="sumur.html">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Tandon</a><a href="lapor.html">Lapor</a><a href="metode.html">Metode</a></nav></div></header>
+<main><section class="muka"><div class="lebar muka-isi"><div>
+<h1>Ketahui kondisi desamu sebelum mengebor sumur</h1>
+<p>HYDROSAFE menggabungkan data ESDM, BNPB, dan BMKG dengan catatan kejadian 2026 untuk memberi rekomendasi langkah bagi warga Bangkalan.</p>
+<div class="isian dua"><div><label for="kec">Kecamatan</label><select id="kec"></select></div><div><label for="desa">Desa atau kelurahan</label><select id="desa" disabled></select></div></div>
+<p class="tombol2"><button id="gps" type="button">Pakai lokasi saya</button><a class="tautan" href="peta.html">Buka peta lengkap</a></p>
+<p class="kecil" id="gpsinfo">Lokasi dihitung di perangkatmu. Yang dikirim ke BNPB dan BMKG hanya titik tengah dan kode desa.</p></div>
+<div id="peta" role="application" aria-label="Peta rekomendasi per desa"></div></div>
+<div class="lebar"><ul class="legenda terang" id="legenda"></ul></div></section>
+<section id="hasil" class="lebar" aria-live="polite"></section>
+<section class="pita"><div class="lebar"><h2>Mengapa ini mendesak</h2>
+<dl class="fakta"><div><dt>3 kecamatan</dt><dd>di Bangkalan mencatat sumur bor yang mengeluarkan gas atau minyak sepanjang 2026: Klampis, Modung, dan Labang.</dd></div>
+<div><dt>57 desa</dt><dd>terdampak kekeringan pada Oktober 2026 (<a href="https://beritajatim.com/kekeringan-di-bangkalan-meluas-57-desa-terdampak-krisis-air-bersih-hingga-november">beritajatim</a>). Kebutuhan air mendorong warga mengebor.</dd></div>
+<div><dt>20 meter</dt><dd>adalah kedalaman terdangkal keluarnya gas di Madura tahun ini. Sumur dangkal pun belum tentu bebas gas.</dd></div></dl>
+<p>Kejadian ini tidak hanya soal cara menggali. Kondisi alam di bawah tanah ikut berperan, dan warga tidak bisa melihatnya sendiri.</p></div></section>
+<section class="lebar"><div class="duakolom"><div><h2>Gas pernah keluar pada kedalaman ini</h2><div id="log"></div><p class="bantu">Kedalaman menurut laporan media, Madura, 2026.</p></div>
+<div><h2>Cara HYDROSAFE memutuskan</h2><ol class="alur"><li><b>Kerawanan gas awal</b>Jarak dan riwayat kejadian gas atau minyak yang sudah diketahui.</li><li><b>Pemicu geologi</b>Jarak ke patahan aktif dan jenis batuan dari Badan Geologi.</li><li><b>Air tanah dan kekeringan</b>Ketersediaan akuifer dari ESDM dan indeks kekeringan BNPB.</li><li><b>Bahaya alam lain</b>Banjir, gempa, longsor, cuaca ekstrem, dan peringatan BMKG.</li><li><b>Rekomendasi</b>Tunda, survei dulu, atau konsultasi dulu.</li></ol><p><a href="metode.html">Lihat aturan, hasil uji, dan keterbatasannya</a></p></div></div></section>
+<section class="lebar"><h2>Kejadian sepanjang 2026</h2><p>Disusun dari laporan media sampai 26 Desember 2026 dan mungkin belum lengkap. Lokasi hanya sampai tingkat desa.</p><div class="kejadian" id="daftar"></div></section></main>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, Badan Geologi, dan BMKG. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Data: Badan Geologi ESDM, BNPB, BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), Open-Meteo, NASA POWER, OpenStreetMap.</p><p>Pembuat: Zihda Sofa. Versi 4, data kejadian per 26 Desember 2026.</p></div></footer>
+<script src="leaflet.js"></script><script src="data-wilayah.js?v=4"></script><script src="data-kejadian.js?v=4"></script><script src="data-geologi.js?v=4"></script><script src="hitung.js?v=4"></script><script src="data-desa.js?v=4"></script><script src="umum.js?v=4"></script><script src="cek.js?v=4"></script></body></html>

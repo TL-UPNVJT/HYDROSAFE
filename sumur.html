@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10323A">
 <title>Pendamping sumur bor: HYDROSAFE</title><meta name="description" content="Daftar periksa sumur bor dari rencana sampai dipakai, tanda berhenti, dan catatan sumur untuk warga.">
-<link rel="stylesheet" href="gaya.css?v=3"></head><body>
-<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html">Cek lokasi</a><a href="sumur.html" aria-current="page">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
+<link rel="stylesheet" href="gaya.css?v=4"></head><body class="h-sumur">
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><button type="button" id="tombolmenu" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Menu utama"><a href="index.html">Analisis</a><a href="peta.html">Peta</a><a href="sumur.html" aria-current="page">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Tandon</a><a href="lapor.html">Lapor</a><a href="metode.html">Metode</a></nav></div></header>
 <main><div class="lebar pembuka"><h1>Dampingi sumurmu dari rencana sampai dipakai</h1><p>Pilih tahapnya, lalu periksa bersama juru bor. Daftar ini disusun dari dugaan penyebab kejadian di Sendang Dajah yang <a href="#dugaan">belum terbukti</a>, jadi bukan pengganti ahli.</p></div>
 <div class="lebar"><div class="pilihan" id="tahap" role="group" aria-label="Pilih tahap sumur"></div>
 <div class="periksa"><div id="isi"></div><div id="putusan" aria-live="polite"></div></div></div>
@@ -24,5 +24,5 @@
 <tr><td><strong>Tekanan air turun saat dikuras</strong></td><td>Pompa dipasang sampai 88 meter pada 23 November, sehari sebelum semburan (<a href="https://surabaya.kompas.com/read/2026/11/27/081840378/kronologi-lengkap-sumur-bor-sedalam-130-meter-di-bangkalan-menyemburkan-api">Kompas.com</a>). Secara umum, memompa sumur menurunkan tekanan dan melepaskan gas dari air (<a href="https://www1.agric.gov.ab.ca/$Department/deptdocs.nsf/all/agdex10840">Pemerintah Alberta</a>).</td><td>Apakah ini pemicu di Sendang Dajah</td><td>Tahap menguras punya daftar periksa sendiri</td></tr>
 <tr><td><strong>Tidak ada alat deteksi dan pencegah semburan</strong></td><td>Belum kami temukan laporan resmi tentang alat yang dipakai di sumur itu.</td><td>Apakah alat bisa mencegah kejadian ini</td><td>Tanyakan alat dan rencana berhenti kepada juru bor</td></tr>
 <tr><td><strong>Gas tersulut percikan api</strong></td><td>Metana dapat terbakar pada kadar 5-15 persen di udara (<a href="https://pubs.usgs.gov/fs/2006/3011">USGS</a>).</td><td>Sumber api di Sendang Dajah</td><td>Jauhkan semua sumber api</td></tr></tbody></table></div></div></section></main>
-<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, dan Badan Geologi. Daftar periksa ini belum ditinjau ahli pengeboran.</p><p>Pembuat: Zihda Sofa. Versi 3, data per 26 Desember 2026.</p></div></footer>
-<script src="sumur.js?v=3"></script></body></html>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, Badan Geologi, dan BMKG. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Data: Badan Geologi ESDM, BNPB, BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), Open-Meteo, NASA POWER, OpenStreetMap.</p><p>Pembuat: Zihda Sofa. Versi 4, data kejadian per 26 Desember 2026.</p></div></footer>
+<script src="umum.js?v=4"></script><script src="sumur.js?v=4"></script></body></html>

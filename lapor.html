@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10323A">
+<title>Laporkan tanda bahaya: HYDROSAFE</title><meta name="description" content="Tandai lokasi bau gas, semburan, atau krisis air dan kirim ke petugas.">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=4"></head><body class="h-lapor">
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><button type="button" id="tombolmenu" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Menu utama"><a href="index.html">Analisis</a><a href="peta.html">Peta</a><a href="sumur.html">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Tandon</a><a href="lapor.html" aria-current="page">Lapor</a><a href="metode.html">Metode</a></nav></div></header>
+<main><div class="lebar pembuka rapat"><h1>Laporkan tanda bahaya atau krisis air</h1><p>Tandai lokasi, pilih yang kamu lihat, lalu kirim ke petugas.</p></div>
+<div class="lebar"><div class="bahaya"><h2>Ada semburan, api, atau bau gas kuat?</h2><p>Menjauh dulu, jauhkan sumber api, lalu telepon. Jangan menunggu balasan dari web ini.</p>
+<p class="telepon"><a href="tel:110">Polisi 110</a><a href="tel:+6285196190079">BPBD Bangkalan 0851-9619-0079</a><a href="tel:+6281331564119">Damkar Bangkalan 0813-3156-4119</a></p>
+<p class="bantu">Nomor BPBD dan Damkar dari daftar Diskominfo Bangkalan yang dimuat <a href="https://cendananewsindonesia.com/simpan-dan-catat-daftar-nomoror-penting-layanan-darurat-kabupaten-bangkalan/">Cendana News, September 2026</a>. detikJatim memuat nomor BPBD lain: <a href="tel:+6282338332447">0823-3833-2447</a>.</p></div>
+<div class="duakolom" style="margin-top:28px"><form id="form" class="isian"><h2>Isi laporan</h2>
+<fieldset><legend>Apa yang terjadi?</legend><div id="jenis"></div></fieldset>
+<div><label for="waktu">Tanggal kejadian</label><input id="waktu" type="date" required></div>
+<div><label for="ket">Keterangan singkat (boleh kosong)</label><textarea id="ket" rows="3" maxlength="300" placeholder="Contoh: sumur 40 meter, bau sejak pagi"></textarea><p class="bantu">Jangan menulis nama atau nomor telepon siapa pun.</p></div>
+<button type="submit">Buat laporan</button><div id="hasil" role="status"></div></form>
+<div><h2>Tandai lokasi</h2><p id="lok" class="bantu">Tekan peta di tempat kejadian, atau pakai lokasi HP.</p><div id="peta" role="application" aria-label="Peta untuk menandai lokasi laporan"></div><p><button type="button" class="kedua" id="gps">Pakai lokasi saya</button></p></div></div>
+<h2 style="margin-top:34px">Laporan di perangkat ini</h2><div id="daftar"></div>
+<div class="catatan"><h3>Ke mana laporanmu pergi?</h3><p id="alur"></p><p>Laporan warga tidak mengubah skor kerawanan karena belum diperiksa petugas resmi.</p></div></div></main>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, Badan Geologi, dan BMKG. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Data: Badan Geologi ESDM, BNPB, BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), Open-Meteo, NASA POWER, OpenStreetMap.</p><p>Pembuat: Zihda Sofa. Versi 4, data kejadian per 26 Desember 2026.</p></div></footer>
+<script src="leaflet.js"></script><script src="data-wilayah.js?v=4"></script><script src="data-kejadian.js?v=4"></script><script src="data-geologi.js?v=4"></script><script src="hitung.js?v=4"></script><script src="data-desa.js?v=4"></script><script src="pengaturan.js?v=4"></script><script src="umum.js?v=4"></script><script src="lapor.js?v=4"></script></body></html>

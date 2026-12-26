@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10323A">
+<title>Peta kerawanan dan bahaya Bangkalan: HYDROSAFE</title><meta name="description" content="Peta rekomendasi, geologi, patahan, dan bahaya alam di Bangkalan.">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=4"></head><body class="h-peta">
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><button type="button" id="tombolmenu" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Menu utama"><a href="index.html">Analisis</a><a href="peta.html" aria-current="page">Peta</a><a href="sumur.html">Sumur</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Tandon</a><a href="lapor.html">Lapor</a><a href="metode.html">Metode</a></nav></div></header>
+<main><div class="lebar pembuka rapat"><h1>Peta kerawanan dan bahaya Bangkalan</h1><p>Pilih lapisan, lalu tekan desa untuk melihat rinciannya.</p></div>
+<div class="lebar petakerja"><div class="panel">
+<div><label for="cari">Cari desa</label><input id="cari" type="text" list="daftardesa" placeholder="Contoh: Sendang Dajah" autocomplete="off"><datalist id="daftardesa"></datalist></div>
+<fieldset><legend>Lapisan warna</legend><div id="lapis"></div></fieldset>
+<fieldset><legend>Tampilkan juga</legend><div id="tambah"></div></fieldset>
+<button type="button" class="kedua" id="gps">Pakai lokasi saya</button><p class="bantu" id="info" role="status"></p></div>
+<div><div class="pilihan" id="dasar" role="group" aria-label="Pilih jenis peta"><button type="button" data-d="hs" aria-pressed="true">Peta HYDROSAFE</button><button type="button" data-d="m" aria-pressed="false">Google Maps</button><button type="button" data-d="k" aria-pressed="false">Google Satelit</button></div>
+<div class="wadah"><div id="peta" class="besar" role="application" aria-label="Peta Bangkalan"></div><div id="google" hidden></div></div>
+<ul class="legenda" id="legenda"></ul><p class="bantu" id="ket"></p></div></div></main>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, Badan Geologi, dan BMKG. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Data: Badan Geologi ESDM, BNPB, BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), Open-Meteo, NASA POWER, OpenStreetMap.</p><p>Pembuat: Zihda Sofa. Versi 4, data kejadian per 26 Desember 2026.</p></div></footer>
+<script src="leaflet.js"></script><script src="data-wilayah.js?v=4"></script><script src="data-kejadian.js?v=4"></script><script src="data-geologi.js?v=4"></script><script src="hitung.js?v=4"></script><script src="data-desa.js?v=4"></script><script src="pengaturan.js?v=4"></script><script src="umum.js?v=4"></script><script src="peta.js?v=4"></script></body></html>

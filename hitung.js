@@ -23,6 +23,29 @@ function dalamPoligon(lat,lng,geom){
  return ps.some(function(poly){var masuk=false; poly.forEach(function(ring){
   for(var i=0,j=ring.length-1;i<ring.length;j=i++){var a=ring[i],b=ring[j];
    if((a[1]>lat)!==(b[1]>lat)&&lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])masuk=!masuk;}});return masuk;});}
+// ---- Algoritma rekomendasi (5 langkah) ----
+var REK={
+ tunda:{teks:"Tunda pengeboran",pendek:"Tunda",warna:"#A93226",arti:"Minta kajian ahli dulu dan pakai sumber air lain."},
+ survei:{teks:"Survei geologi dulu",pendek:"Survei dulu",warna:"#D98E04",arti:"Jangan mengebor sebelum ada pemeriksaan bawah tanah."},
+ konsultasi:{teks:"Konsultasi dulu",pendek:"Konsultasi",warna:"#2F7F95",arti:"Data belum menunjukkan kerawanan tinggi, tetap konsultasi dengan pemerintah desa dan ESDM."}};
+function jarakGaris(lat,lng,garis){var kx=111.32*Math.cos(lat*Math.PI/180),ky=110.57,m=Infinity;
+ for(var i=1;i<garis.length;i++){var ax=(garis[i-1][1]-lng)*kx,ay=(garis[i-1][0]-lat)*ky,bx=(garis[i][1]-lng)*kx,by=(garis[i][0]-lat)*ky,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy));}return m;}
+function geologi(lat,lng,g){var f=g.geo.features.filter(function(x){return dalamPoligon(lat,lng,x.geometry);})[0],p=null,j=Infinity;
+ g.patahan.forEach(function(x){var d=jarakGaris(lat,lng,x[1]);if(d<j){j=d;p=x[0];}});
+ return {formasi:f?f.properties.nama:null,patahan:p,jarak:j,langka:dalamPoligon(lat,lng,g.langka)};}
+function analisis(lat,lng,kode,data,o){
+ // Langkah 1: kerawanan gas awal dari kejadian yang sudah diketahui
+ var gas=skor(lat,lng,kode,data.kejadian,data.tetangga,o),batas=o&&o.patahan||5;
+ // Langkah 2: pemicu geologi. Tidak menambah skor gas, hanya menentukan perlu tidaknya survei
+ var geo=geologi(lat,lng,data),pemicu=[];
+ if(geo.jarak<=batas)pemicu.push("dekat patahan aktif");
+ if(geo.formasi==="Formasi Ngrayong")pemicu.push("batuan Formasi Ngrayong di permukaan");
+ // Langkah 3: air tanah. Akuifer langka berarti pengeboran berpeluang kecil mendapat air
+ if(geo.langka)pemicu.push("akuifer langka");
+ var kering=data.kering[kode],kelasKering=kering>.666?"tinggi":kering>.333?"sedang":"rendah";
+ // Langkah 5: keputusan (langkah 4, bahaya alam lain, hanya menambah saran)
+ var rek=gas.tingkat==="tinggi"?"tunda":gas.tingkat==="sedang"&&pemicu.length?"survei":pemicu.length>1?"survei":"konsultasi";
+ return {gas:gas,geo:geo,pemicu:pemicu,kering:kelasKering,rek:rek,hujan:rek!=="konsultasi"||geo.langka};}
 // ---- Panen air hujan ----
 var HARI=[31,28,31,30,31,30,31,31,30,31,30,31];
 var HUJAN_MM_HARI=[10.44,10.49,8.67,6.18,3.90,2.38,1.05,0.28,0.44,1.78,4.28,9.37]; // NASA POWER 2001-2025
@@ -37,6 +60,6 @@ function neraca(bulanan,butuh,tandon){var isi=0,ok=0,kurang=[0,0,0,0,0,0,0,0,0,0
  return {hari:ok,kurang:kurang};}
 function tandonCukup(bulanan,butuh){
  for(var v=250;v<=60000;v+=250)if(neraca(bulanan,butuh,v).hari===365)return v; return null;}
-var api={jarak:jarak,skor:skor,BAKU:BAKU,TINGKAT:TINGKAT,dalamPoligon:dalamPoligon,HARI:HARI,HUJAN:HUJAN,panen:panen,neraca:neraca,tandonCukup:tandonCukup};
+var api={REK:REK,analisis:analisis,geologi:geologi,jarak:jarak,skor:skor,BAKU:BAKU,TINGKAT:TINGKAT,dalamPoligon:dalamPoligon,HARI:HARI,HUJAN:HUJAN,panen:panen,neraca:neraca,tandonCukup:tandonCukup};
 g.HS=api; if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
