@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantau hujan Bangkalan: HYDROSAFE</title><meta name="description" content="Prakiraan cuaca BMKG per desa, hujan 30 hari terakhir, dan perkiraan air yang bisa ditampung di Bangkalan.">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=2"></head><body>
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html">Cek lokasi</a><a href="cuaca.html" aria-current="page">Cuaca</a><a href="kalkulator.html">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
+<main><div class="lebar pembuka"><h1>Pantau hujan untuk mengisi tandon</h1><p>Lihat kapan hujan turun di desamu dan kira-kira berapa liter yang bisa ditampung. Cuaca tidak mengubah tingkat kerawanan gas.</p></div>
+<div class="lebar"><div class="dua">
+<div><label for="kec">Kecamatan</label><select id="kec"></select></div>
+<div><label for="desa">Desa atau kelurahan</label><select id="desa"></select></div>
+<div><label for="luas">Luas atap (m²)</label><input id="luas" type="number" inputmode="decimal" min="1" max="5000" value="50"></div></div>
+<div id="ringkas" aria-live="polite"><p>Memuat data hujan...</p></div></div>
+<section class="pita"><div class="lebar"><h2 id="judulbmkg">Prakiraan BMKG tiap 3 jam</h2><div id="bmkg"><p>Memuat prakiraan...</p></div></div></section>
+<section><div class="lebar"><h2>Hujan per hari</h2><p class="bantu" id="ketgrafik"></p><div id="grafik"></div><details><summary>Lihat sebagai tabel</summary><div class="tabel" id="tabel"></div></details></div></section>
+<section><div class="lebar"><h2>Peta hujan per kecamatan</h2><div class="pilihan" id="hari" role="group" aria-label="Pilih hari"><button type="button" data-h="0" aria-pressed="true">Hari ini</button><button type="button" data-h="1" aria-pressed="false">Besok</button><button type="button" data-h="2" aria-pressed="false">Lusa</button></div>
+<div id="peta" role="application" aria-label="Peta hujan per kecamatan"></div><ul class="legenda" id="legenda"></ul><p class="bantu" id="petainfo"></p></div></section>
+<section class="pita"><div class="lebar"><h2>Dari mana datanya?</h2><ul><li><strong>Prakiraan 3 hari:</strong> data resmi <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca">BMKG</a> untuk desa yang dipilih.</li><li><strong>Hujan harian dan peta:</strong> perkiraan model komputer <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) di titik tengah kecamatan. Ini bukan hasil alat ukur hujan.</li><li><strong>Cadangan:</strong> <a href="https://power.larc.nasa.gov/">NASA POWER</a>, satu titik untuk seluruh Bangkalan dan terlambat beberapa hari.</li></ul><p>Kode desa dan titik tengah kecamatan dikirim ke penyedia data itu untuk mengambil cuaca. HYDROSAFE tidak menyimpannya. Untuk peringatan cuaca, ikuti BMKG.</p></div></section></main>
+<footer class="bawah"><div class="lebar"><p>Sumber: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), Open-Meteo, NASA POWER.</p><p>Pembuat: Zihda Sofa. Versi 2, data kejadian per 26 Desember 2026.</p></div></footer>
+<script src="leaflet.js"></script><script src="data-wilayah.js?v=2"></script><script src="hitung.js?v=2"></script><script src="cuaca.js?v=2"></script></body></html>

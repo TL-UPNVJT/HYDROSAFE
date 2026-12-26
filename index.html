@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYDROSAFE: cek kerawanan gas sebelum mengebor sumur di Bangkalan</title>
+<meta name="description" content="Cek tingkat kerawanan awal gas, titik kejadian 2026, dan tanda bahaya pengeboran sumur di Bangkalan.">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="gaya.css?v=2"></head><body>
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html" aria-current="page">Cek lokasi</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
+<main>
+<div class="lebar pembuka"><h1>Cek dulu sebelum mengebor sumur di Bangkalan</h1><p>Lihat seberapa dekat desamu dengan kejadian keluarnya gas atau minyak dari sumur bor sepanjang 2026. Hasilnya adalah tingkat kerawanan awal, bukan ramalan ledakan.</p></div>
+<div class="lebar cek">
+ <div class="f isian">
+  <div><label for="kec">Kecamatan</label><select id="kec"><option value="">Pilih kecamatan</option></select></div>
+  <div><label for="desa">Desa atau kelurahan</label><select id="desa" disabled><option value="">Pilih kecamatan dulu</option></select></div>
+  <div><label for="dalam">Rencana kedalaman bor (meter, boleh kosong)</label><input id="dalam" type="number" inputmode="numeric" min="1" max="500" placeholder="Contoh: 60"></div>
+  <div><button id="gps" class="kedua" type="button">Pakai lokasi saya</button><p class="bantu" id="gpsinfo">Lokasi hanya dihitung di perangkatmu, tidak dikirim ke pembuat web. Kamu juga bisa menekan peta.</p></div>
+ </div>
+ <div class="p"><div id="peta" role="application" aria-label="Peta tingkat kerawanan awal per kecamatan"></div>
+  <ul class="legenda"><li><span class="kotak" style="background:#A93226"></span>Kerawanan awal lebih tinggi</li><li><span class="kotak" style="background:#D98E04"></span>Kerawanan awal sedang</li><li><span class="kotak" style="background:#8C999D"></span>Data belum cukup</li><li><span class="bulat" style="background:#10323A"></span>Kejadian gas atau minyak</li><li><span class="bulat" style="background:#fff"></span>Semburan air tanpa gas</li></ul>
+  <p class="bantu" id="petainfo">Warna dihitung dari titik tengah kecamatan. Hasil cek per desa bisa berbeda.</p></div>
+ <div class="h" id="hasil" aria-live="polite"><div class="hasil"><h2>Pilih desamu</h2><p>Hasil cek dan alasannya akan muncul di sini.</p></div></div>
+ <div class="p2"><h2>Di kedalaman berapa gas pernah keluar?</h2><div id="log"></div><p class="bantu">Kedalaman menurut laporan media, 2026. Gas pernah keluar pada 20 meter, jadi sumur dangkal pun belum tentu bebas gas.</p></div>
+</div>
+<section class="pita" style="margin-top:30px"><div class="lebar">
+ <h2>Sedang mengebor? Periksa tanda bahaya</h2><p>Tandai yang kamu lihat, dengar, atau cium di lokasi. Tanda ini dilaporkan pada kejadian di Madura tahun 2026.</p>
+ <div class="centang" id="tanda">
+ <label><input type="checkbox">Bau gas, belerang, atau minyak dari lubang bor</label>
+ <label><input type="checkbox">Air bergelembung, berdesis, atau bergemuruh</label>
+ <label><input type="checkbox">Air hangat atau lumpur menyembur sendiri</label>
+ <label><input type="checkbox">Cairan berminyak keluar dari lubang</label></div>
+ <div id="bahaya" role="alert"></div>
+ <p><strong>Jangan menyulut api untuk mengetes gas.</strong> Metana sendiri tidak berbau, jadi tidak ada bau bukan berarti tidak ada gas. Di Sendang Dajah, air hangat dan lumpur keluar dua hari sebelum api muncul.</p>
+</div></section>
+<section><div class="lebar"><h2>Titik kejadian sepanjang 2026</h2><p>Daftar ini disusun dari laporan media sampai 26 Desember 2026 dan mungkin belum lengkap. Titik di peta adalah titik tengah desa, bukan rumah warga.</p><div class="kejadian" id="daftar"></div></div></section>
+</main>
+<footer class="bawah"><div class="lebar"><p>Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, dan Badan Geologi. Web ini alat bantu edukasi, bukan pengganti kajian ahli.</p><p>Pembuat: Zihda Sofa. Versi 2, data per 26 Desember 2026.</p></div></footer>
+<script src="leaflet.js"></script><script src="data-wilayah.js?v=2"></script><script src="data-kejadian.js?v=2"></script><script src="hitung.js?v=2"></script><script src="cek.js?v=2"></script></body></html>

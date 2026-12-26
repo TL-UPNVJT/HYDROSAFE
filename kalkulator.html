@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator panen air hujan Bangkalan: HYDROSAFE</title><meta name="description" content="Hitung air hujan yang bisa dipanen dari atap, ukuran tandon, dan lama persediaan.">
+<link rel="stylesheet" href="gaya.css?v=2"></head><body>
+<header class="atas"><div class="lebar"><a class="merek" href="index.html">HYDROSAFE</a><nav aria-label="Menu utama"><a href="index.html">Cek lokasi</a><a href="cuaca.html">Cuaca</a><a href="kalkulator.html" aria-current="page">Panen hujan</a><a href="metode.html">Metode</a></nav></div></header>
+<main><div class="lebar pembuka"><h1>Berapa air hujan yang bisa ditampung atapmu?</h1><p>Air hujan bisa mengurangi kebutuhan mengebor, terutama untuk minum dan memasak. Hitung dulu apakah tandonmu cukup untuk melewati kemarau.</p></div>
+<div class="lebar kalk"><div class="isian">
+ <div><label for="luas">Luas atap yang airnya ditampung (m²)</label><input id="luas" type="number" inputmode="decimal" min="1" max="5000" value="50"><p class="bantu">Ukur bagian yang tertutup atap dari atas: panjang x lebar.</p></div>
+ <div><label for="atap">Jenis atap</label><select id="atap"><option value="0.85">Genteng (koefisien 0,85)</option><option value="0.8">Seng bergelombang (0,80)</option><option value="0.7">Beton (0,70)</option></select></div>
+ <div><label for="orang">Jumlah orang di rumah</label><input id="orang" type="number" inputmode="numeric" min="1" max="200" value="4"></div>
+ <div><label for="pakai">Air hujan dipakai untuk</label><select id="pakai"><option value="7.5">Minum dan memasak (7,5 liter/orang/hari)</option><option value="20">Kebutuhan dasar (20 liter/orang/hari)</option><option value="50">Kebutuhan rumah (50 liter/orang/hari)</option></select></div>
+ <div><label for="tandon">Ukuran tandon (liter)</label><input id="tandon" type="number" inputmode="numeric" min="50" max="200000" step="50" value="1100"></div>
+ <details><summary>Ubah data curah hujan</summary><p class="bantu">Milimeter per bulan. Ganti jika kamu punya data pos hujan BMKG terdekat.</p><div class="bulan" id="bulan"></div><p><button class="kedua" type="button" id="ulang">Kembalikan data awal</button></p></details>
+</div><div id="keluar" aria-live="polite"></div></div>
+<section><div class="lebar"><h2>Panen per bulan dibanding kebutuhan</h2><p class="bantu">Hasil hitungan dari rata-rata hujan. Tekan atau arahkan ke batang untuk melihat angkanya.</p><div id="grafik"></div><details><summary>Lihat sebagai tabel</summary><div class="tabel" id="tabel"></div></details></div></section>
+<section class="pita"><div class="lebar"><h2>Sebelum airnya diminum</h2><ul><li>Buang air hujan pertama setelah kemarau karena membawa debu dan kotoran atap.</li><li>Pasang saringan dan tutup tandon rapat supaya tidak menjadi sarang nyamuk.</li><li>Saring dan rebus air sebelum diminum. Mutunya tetap perlu diuji.</li><li>Jangan menampung air minum dari atap asbes atau atap dengan cat yang mengelupas.</li></ul><p>Angka di halaman ini adalah perkiraan untuk perencanaan. Data hujannya berasal dari model satelit NASA berkisi kasar dan sama untuk seluruh Bangkalan. <a href="metode.html#hujan">Lihat cara menghitungnya</a>.</p></div></section></main>
+<footer class="bawah"><div class="lebar"><p>Data hujan: NASA POWER, rata-rata 2001-2025.</p><p>Pembuat: Zihda Sofa. Versi 2, data per 26 Desember 2026.</p></div></footer>
+<script src="hitung.js?v=2"></script><script src="kalkulator.js?v=2"></script></body></html>
