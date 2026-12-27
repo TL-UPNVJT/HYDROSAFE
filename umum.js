@@ -44,7 +44,11 @@ U.peta=function(id,o){var m=L.map(id,Object.assign({scrollWheelZoom:false,zoomSn
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:15,attribution:'&copy; kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);return m};
 U.google=function(lat,lng){return"https://www.google.com/maps/search/?api=1&query="+lat.toFixed(5)+","+lng.toFixed(5)};
 U.lokasi=function(ok,gagal){if(!navigator.geolocation)return gagal("Perangkat ini tidak mendukung lokasi.");navigator.geolocation.getCurrentPosition(function(p){ok(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},function(){gagal("Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau pilih desa dari daftar.")},{timeout:15000,enableHighAccuracy:true})};
-U.warnaRek=function(){var DT=U.DT();return g.HS_DESA.map(function(d){return HS.analisis(d[2],d[3],d[1],DT)})};
+// Hasil uji lapangan yang sudah diterbitkan hanya boleh menaikkan kehati-hatian, tidak pernah menurunkannya
+U.rekDesa=function(i,DT){var d=g.HS_DESA[i],a=HS.analisis(d[2],d[3],d[1],DT||U.DT()),k=d[1]+"."+d[4];a.uji=HS.kelasSel((g.HS_MIKRO||[]).filter(function(p){return p.desa===k}));
+ if(a.uji.kelas==="bahaya"&&a.rek!=="tunda"){a.rek="tunda";a.naik=true}else if(a.uji.kelas==="waspada"&&a.rek==="konsultasi"){a.rek="survei";a.naik=true}
+ if(a.naik)a.hujan=true;return a};
+U.warnaRek=function(){var DT=U.DT();return g.HS_DESA.map(function(d,i){return U.rekDesa(i,DT)})};
 // ---- Bacakan teks dengan suara Indonesia yang ada di perangkat
 var suara=null;function cariSuara(){suara=speechSynthesis.getVoices().filter(function(v){return/^(id|in)([-_]|$)/i.test(v.lang)})[0]||null;document.querySelectorAll("[data-baca]").forEach(function(b){b.hidden=!suara})}
 if(g.speechSynthesis){cariSuara();speechSynthesis.onvoiceschanged=cariSuara}
@@ -63,7 +67,7 @@ g.U=U;
 // ---- Desa pilihan berlaku di semua halaman
 var bilah=document.getElementById("bilahdesa");
 U.desaku=function(){var a=U.ambil("desa");return Array.isArray(a)&&g.HS_DESA?U.desa(a.join(".")):-1};
-function tulisBilah(){if(!bilah)return;var i=U.desaku();if(i<0){bilah.innerHTML=ikon("map-pin")+"<span>Pilih desamu</span>";return}var d=g.HS_DESA[i],k=HS.analisis(d[2],d[3],d[1],U.DT()).rek;bilah.innerHTML='<i style="background:'+HS.REK[k].warna+'"></i><span><b>'+d[0]+"</b> <small>"+HS.REK[k].teks+"</small></span><em>Ganti</em>"}
+function tulisBilah(){if(!bilah)return;var i=U.desaku();if(i<0){bilah.innerHTML=ikon("map-pin")+"<span>Pilih desamu</span>";return}var d=g.HS_DESA[i],k=U.rekDesa(i).rek;bilah.innerHTML='<i style="background:'+HS.REK[k].warna+'"></i><span><b>'+d[0]+"</b> <small>"+HS.REK[k].teks+"</small></span><em>Ganti</em>"}
 U.pilihDesa=function(i){var d=g.HS_DESA[i];if(!d)return;U.simpan("desa",[d[1],d[4]]);tulisBilah()};
 if(bilah){tulisBilah();bilah.onclick=function(){var q=document.createElement("dialog");q.className="dialogdesa";q.setAttribute("aria-label","Pilih desa");q.innerHTML='<form method="dialog"><h2>Pilih desamu</h2><p class="bantu">Pilihan ini dipakai di semua halaman.</p><label for="dkec">Kecamatan</label><select id="dkec"></select><label for="ddesa">Desa atau kelurahan</label><select id="ddesa"></select><div class="tombol2"><button type="submit" value="ok" id="dok">Pakai desa ini</button><button type="submit" value="batal" class="kedua">Batal</button></div></form>';document.body.appendChild(q);
  var k=q.querySelector("#dkec"),s=q.querySelector("#ddesa"),o=q.querySelector("#dok"),i=U.desaku(),cek=function(){o.disabled=s.value===""};U.isiKec(k,"Pilih kecamatan");if(i>=0)k.value=g.HS_DESA[i][1];U.isiDesa(s,k.value,"Pilih desa");if(i>=0)s.value=i;cek();k.onchange=function(){U.isiDesa(s,k.value,"Pilih desa");cek()};s.onchange=cek;

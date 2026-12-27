@@ -1,1 +1,66 @@
 # HYDROSAFE
+
+Alat bantu untuk mengecek bahaya gas dan memilih sumber air sebelum mengebor sumur di Kabupaten Bangkalan.
+
+Web: https://tl-upnvjt.github.io/HYDROSAFE/
+
+> Web ini alat penapisan dan pencatatan, bukan alat prediksi. Peringatan resmi tetap berasal dari BPBD, Dinas ESDM, Badan Geologi, dan BMKG.
+
+## Mengapa dibuat
+
+- Pada 2026 tiga kecamatan di Bangkalan (Klampis, Modung, Labang) mencatat gas atau cairan diduga minyak keluar dari sumur bor.
+- Sebanyak 57 desa terdampak kekeringan pada Oktober 2026, sehingga dorongan untuk mengebor tetap tinggi.
+- Peta geologi yang tersedia terlalu kasar untuk menilai satu titik sumur, dan belum ada data uji gas yang terbuka untuk umum.
+
+## Kerangka
+
+| Tahap | Pertanyaan | Dasar | Halaman | Status |
+|---|---|---|---|---|
+| 1. Penapisan | Desa mana yang perlu diperiksa lebih dulu? | Berita kejadian, peta geologi | `desa.html`, `peta.html` | Tersedia, keyakinan rendah |
+| 2. Mikrozonasi | Bagian desa mana yang berbahaya, dan sampai kedalaman berapa diperiksa? | Uji metana, pengamatan lapangan | `mikrozonasi.html` | Alat tersedia, data belum ada |
+| 3. Sumber air | Air apa yang sesuai untuk zona itu? | Matriks keputusan, hujan rata-rata | `kajian.html`, `kalkulator.html` | Tersedia, belum ditinjau ahli |
+| 4. Resapan | Di mana luapan hujan boleh diresapkan? | Peta gas, uji resap, muka air tanah | `kajian.html#resapan` | Penyaringan awal |
+| 5. Penerimaan | Apakah warga bersedia beralih? | Kuesioner, wawancara | `kajian.html#warga` | Alat tersedia, belum ada responden |
+
+## Yang berubah di versi 11
+
+1. **Halaman baru Mikrozonasi.** Desa dibagi menjadi kotak 250 atau 500 m. Kotak berwarna hanya kalau ada uji di dalamnya. Titik dapat dicatat, diunduh (CSV dan GeoJSON), dan dimuat kembali.
+2. **Bahaya dan keyakinan data dipisah.** Setiap kotak menampilkan keduanya, beserta kedalaman yang sudah diperiksa.
+3. **Kelas "Konsultasi dulu" menjadi abu-abu** dan diberi keterangan bahwa data belum cukup. Warna hijau toska sebelumnya mudah dibaca sebagai aman.
+4. **Kejadian gas, minyak, dan air dibedakan** di peta dan cerita kejadian.
+5. **Gunung lumpur Bujel Tasek ditampilkan** sebagai tanda gas alami. Tidak menambah skor.
+6. **Resapan dipisah menjadi tiga alasan:** dicoret karena kerawanan gas, menunggu survei dan uji gas, dan perlu uji lapangan.
+7. **Uji kepekaan ditambah empat baris** di halaman Metode.
+8. **Status Sendang Dajah diperbarui:** api padam, tetapi pengamanan sumur belum selesai per 24 Desember 2026.
+
+Rumus skor dan jumlah desa per kelas **tidak berubah**: 75 tunda, 149 survei dulu, 57 konsultasi dulu.
+
+## Hasil uji model penapisan
+
+| Uji | Hasil |
+|---|---|
+| Kejadian yang disembunyikan dan dikenali kembali | 0 dari 3 |
+| Pemicu patahan ditiadakan | 106 dari 281 desa berubah (38%) |
+| Kejadian minyak tidak dihitung | 34 desa berubah (12%) |
+| Riwayat kecamatan ditiadakan | 25 desa berubah (9%) |
+| Gunung lumpur ikut dihitung | 17 desa berubah (6%) |
+
+Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 diperlukan.
+
+## Menambah hasil uji lapangan
+
+1. Catat titik di halaman Mikrozonasi, lalu unduh CSV.
+2. Minta ahli atau petugas memeriksa hasilnya.
+3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
+4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-11` di `sw.js`.
+
+Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
+
+## Yang belum ada
+
+Data uji metana, komposisi gas dan isotop, peta lipatan antiklin, kejadian sebelum 2026, penilaian AHP oleh ahli, dan tinjauan ahli atas batas keyakinan data.
+
+## Lisensi dan sumber
+
+Lihat `LISENSI.txt` dan bagian Sumber data di `metode.html`.
