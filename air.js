@@ -18,7 +18,7 @@ function biaya(){var h=v("harga"),i=v("isi"),k=v("kali"),b=v("bulan2"),l=v("luas
  '<p class="bantu">Hasil hitungan dari hujan rata-rata NASA POWER 2001-2025 dan atap genteng. Tidak semua hujan bisa ditampung. <a href="kalkulator.html">Hitung ukuran tandon yang pas</a>.</p>'}
 // ---- Surat
 var ing=U.ambil("desa"),mulai=ing?U.desa(ing.join(".")):-1;if(mulai<0)mulai=U.desa("12.2011");
-U.isiKec($("kec"));$("kec").value=HS_DESA[mulai][1];U.isiDesa($("desa"),HS_DESA[mulai][1]);$("desa").value=mulai;$("kec").onchange=function(){U.isiDesa($("desa"),this.value);surat()};
+U.isiKec($("kec"));$("kec").value=HS_DESA[mulai][1];U.isiDesa($("desa"),HS_DESA[mulai][1]);$("desa").value=mulai;$("kec").onchange=function(){U.isiDesa($("desa"),this.value);U.pilihDesa(+$("desa").value);surat()};$("desa").onchange=function(){U.pilihDesa(+this.value);surat()};document.addEventListener("desaganti",function(e){var d=HS_DESA[e.detail];$("kec").value=d[1];U.isiDesa($("desa"),d[1]);$("desa").value=e.detail;surat()});
 var tt="....................",isi=function(i){var x=$(i).value.trim();return x?U.aman(x):tt};
 function surat(){var air=$("jsurat").value==="air",i=+$("desa").value,d=HS_DESA[i],k=U.kec(d[1]).nama,tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"}),kl=+d[4].charAt(0)===1,jd=kl?"Kelurahan":"Desa",ps=kl?"Lurah":"Kepala Desa";
  $("isiair").hidden=!air;$("isibor").hidden=air;var b="";

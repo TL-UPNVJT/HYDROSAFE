@@ -60,6 +60,14 @@ if(bg.length){bar=document.createElement("div");bar.className="tabbagian";bar.in
  addEventListener("hashchange",function(){dariHash(true)});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)dariHash(true)});
  dariHash(false);addEventListener("load",function(){if(location.hash)dariHash(true)})}
 g.U=U;
-// Menu di layar kecil
-document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("tombolmenu"),n=document.getElementById("menu");if(b)b.onclick=function(){var x=n.classList.toggle("buka");b.setAttribute("aria-expanded",x)}});
+// ---- Desa pilihan berlaku di semua halaman
+var bilah=document.getElementById("bilahdesa");
+U.desaku=function(){var a=U.ambil("desa");return Array.isArray(a)&&g.HS_DESA?U.desa(a.join(".")):-1};
+function tulisBilah(){if(!bilah)return;var i=U.desaku();if(i<0){bilah.innerHTML=ikon("map-pin")+"<span>Pilih desamu</span>";return}var d=g.HS_DESA[i],k=HS.analisis(d[2],d[3],d[1],U.DT()).rek;bilah.innerHTML='<i style="background:'+HS.REK[k].warna+'"></i><span><b>'+d[0]+"</b> <small>"+HS.REK[k].teks+"</small></span><em>Ganti</em>"}
+U.pilihDesa=function(i){var d=g.HS_DESA[i];if(!d)return;U.simpan("desa",[d[1],d[4]]);tulisBilah()};
+if(bilah){tulisBilah();bilah.onclick=function(){var q=document.createElement("dialog");q.className="dialogdesa";q.setAttribute("aria-label","Pilih desa");q.innerHTML='<form method="dialog"><h2>Pilih desamu</h2><p class="bantu">Pilihan ini dipakai di semua halaman.</p><label for="dkec">Kecamatan</label><select id="dkec"></select><label for="ddesa">Desa atau kelurahan</label><select id="ddesa"></select><div class="tombol2"><button type="submit" value="ok" id="dok">Pakai desa ini</button><button type="submit" value="batal" class="kedua">Batal</button></div></form>';document.body.appendChild(q);
+ var k=q.querySelector("#dkec"),s=q.querySelector("#ddesa"),o=q.querySelector("#dok"),i=U.desaku(),cek=function(){o.disabled=s.value===""};U.isiKec(k,"Pilih kecamatan");if(i>=0)k.value=g.HS_DESA[i][1];U.isiDesa(s,k.value,"Pilih desa");if(i>=0)s.value=i;cek();k.onchange=function(){U.isiDesa(s,k.value,"Pilih desa");cek()};s.onchange=cek;
+ q.onclose=function(){if(q.returnValue==="ok"&&s.value!==""){U.pilihDesa(+s.value);document.dispatchEvent(new CustomEvent("desaganti",{detail:+s.value}))}q.remove();bilah.focus()};if(q.showModal)q.showModal();else q.setAttribute("open","")}}
+// ---- Menu
+(function(){var b=document.getElementById("tombolmenu"),n=document.getElementById("menu");if(!b)return;var set=function(x){n.classList.toggle("buka",x);b.setAttribute("aria-expanded",x)};b.onclick=function(){set(!n.classList.contains("buka"))};document.addEventListener("click",function(e){if(!n.contains(e.target))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("buka")){set(false);b.focus()}});n.querySelector(".lain").addEventListener("click",function(e){if(e.target.closest("a"))set(false)})})();
 })(window);

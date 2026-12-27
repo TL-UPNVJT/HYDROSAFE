@@ -26,7 +26,8 @@ $("kec").value=mulai[1];isiDesa(mulai[1]);$("desa").value=HS_DESA.indexOf(mulai)
 var atap=ambil("atap");if(atap&&atap[0]>0)$("luas").value=atap[0];var koef=atap&&atap[1]||.85;
 $("kec").onchange=function(){isiDesa(this.value);ganti()};$("desa").onchange=ganti;$("luas").oninput=function(){if(D)ringkas()};
 var D=null,no=0;
-function ganti(){var d=HS_DESA[$("desa").value];simpan("desa",[d[1],d[4]]);muatHujan(d[1]);muatBMKG(d)}
+document.addEventListener("desaganti",function(e){var d=HS_DESA[e.detail];$("kec").value=d[1];isiDesa(d[1]);$("desa").value=e.detail;ganti()});
+function ganti(){var d=HS_DESA[$("desa").value];U.pilihDesa(+$("desa").value);muatHujan(d[1]);muatBMKG(d)}
 function muatHujan(kode){semuaP.then(function(s){D={tgl:s.v.tgl,h:s.v.h[kode],sumber:"Open-Meteo, titik tengah Kecamatan "+$("kec").selectedOptions[0].text,p:s.p,lama:s.lama,pra:true};gambar()},function(){
  return nasa().then(function(s){D={tgl:s.v.tgl,h:s.v.h,sumber:"NASA POWER, satu titik untuk seluruh Bangkalan",p:s.p,lama:s.lama,pra:false};gambar()})}).catch(function(){D=null;
  $("ringkas").innerHTML='<div class="catatan"><h3>Data hujan harian sedang tidak bisa dimuat</h3><p>Coba lagi nanti. <a href="kalkulator.html">Kalkulator panen hujan</a> tetap bisa dipakai karena memakai rata-rata yang tersimpan di web.</p></div>';$("grafik").innerHTML=$("tabel").innerHTML=$("ketgrafik").textContent=""})}

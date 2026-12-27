@@ -1,0 +1,17 @@
+(function(){
+"use strict";
+// Tautan lama ke hasil desa tetap berfungsi
+if(/[?&]desa=/.test(location.search)||/^#(kejadian|cara|hasil|daftar)$/.test(location.hash)){location.replace("desa.html"+location.search+location.hash);return}
+var $=function(i){return document.getElementById(i)},f=U.f,A=U.warnaRek(),R=HS.REK,jml={tunda:0,survei:0,konsultasi:0},buka=function(i){U.pilihDesa(i);var d=HS_DESA[i];location.href="desa.html?desa="+d[1]+"."+d[4]};A.forEach(function(a){jml[a.rek]++});
+U.isiKec($("kec"),"Pilih kecamatan");U.isiDesa($("desa"),"");$("kec").onchange=function(){U.isiDesa($("desa"),this.value,"Pilih desa");$("gpsinfo").textContent=""};
+$("cariform").onsubmit=function(e){e.preventDefault();if($("desa").value===""||$("desa").disabled){$("gpsinfo").textContent=$("kec").value?"Pilih desanya dulu.":"Pilih kecamatan dan desanya dulu.";$($("kec").value?"desa":"kec").focus();return}buka(+$("desa").value)};
+$("gps").onclick=function(){$("gpsinfo").textContent="Mencari lokasi...";U.lokasi(function(a,b){var i=U.desaDi(a,b);if(i<0)$("gpsinfo").textContent="Lokasimu di luar Kabupaten Bangkalan.";else buka(i)},function(t){$("gpsinfo").textContent=t})};
+$("sebaran").innerHTML='<div class="batangan" aria-hidden="true">'+Object.keys(R).map(function(k){return'<i style="flex:'+jml[k]+";background:"+R[k].warna+'"></i>'}).join("")+'</div><ul class="legenda">'+Object.keys(R).map(function(k){return'<li><span class="kotak" style="background:'+R[k].warna+'"></span><b>'+jml[k]+"</b> "+R[k].pendek.toLowerCase()+"</li>"}).join("")+"<li>dari "+A.length+" desa dan kelurahan</li></ul>";
+var i=U.desaku();if(i>=0){var d=HS_DESA[i],k=U.kec(d[1]).nama,r=A[i].rek;$("kec").value=d[1];U.isiDesa($("desa"),d[1],"Pilih desa");$("desa").value=i;
+ $("desaku").hidden=false;$("desaku").className="desaku "+r;$("desaku").innerHTML='<span><small>Desamu, '+d[0]+", Kecamatan "+k+"</small><b>"+R[r].teks+'</b></span><span class="kini" id="kini"></span>'+ikon("chevron-right");
+ U.bmkg(i).then(function(c){var h=c.filter(function(x){return/hujan/i.test(x.weather_desc)})[0];$("kini").innerHTML="<b>"+f(c[0].t)+"\u00b0C</b><small>"+(h?U.aman(h.weather_desc)+" sekitar "+U.aman(U.tgl(h.datetime,1).split(" ").slice(0,2).join(" "))+", "+U.aman(h.local_datetime.slice(11,16).replace(":",".")):"Belum ada prakiraan hujan")+" (BMKG)</small>"},function(){});
+ U.peringatan(k).then(function(p){if(p.length)$("desaku").insertAdjacentHTML("afterend",'<a class="awas" href="desa.html">'+ikon("triangle-alert")+"<span><b>Peringatan BMKG menyebut Kecamatan "+k+"</b><small>"+U.aman(p[0].judul)+"</small></span></a>")},function(){})}
+if(window.L&&innerWidth>=1040){var m=U.peta("peta",{zoomControl:false});HS_DESA.forEach(function(d,n){L.polygon(U.cincin(n),{color:"#091C24",weight:1,fillColor:R[A[n].rek].warna,fillOpacity:.8}).bindTooltip(d[0]+": "+R[A[n].rek].teks,{sticky:true}).on("click",function(){buka(n)}).addTo(m)});
+ if(i>=0)L.polygon(U.cincin(i),{color:"#fff",weight:3,fill:false,interactive:false}).addTo(m);HS_KEJADIAN.filter(function(k){return k.gas}).forEach(function(k){L.circleMarker([k.lat,k.lng],{radius:7,color:"#fff",weight:3,fillColor:"#091C24",fillOpacity:1}).bindTooltip("Kejadian gas atau minyak, "+k.desa+", "+k.tgl).addTo(m)});
+ m.fitBounds(L.geoJSON(HS_KEC).getBounds(),{paddingTopLeft:[Math.max(560,innerWidth/2-20),40],paddingBottomRight:[40,100],animate:false})}else $("peta").hidden=true;
+})();
