@@ -35,6 +35,8 @@ Web: https://tl-upnvjt.github.io/HYDROSAFE/
 
 Rumus skor dan jumlah desa per kelas **tidak berubah**: 75 tunda, 149 survei dulu, 57 konsultasi dulu.
 
+Versi 12 merapikan keterangan kotak di peta mikrozonasi.
+
 ## Hasil uji model penapisan
 
 | Uji | Hasil |
@@ -53,7 +55,7 @@ Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 di
 2. Minta ahli atau petugas memeriksa hasilnya.
 3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
 4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
-5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-11` di `sw.js`.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-12` di `sw.js`.
 
 Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
 
