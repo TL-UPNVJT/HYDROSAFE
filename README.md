@@ -1,6 +1,6 @@
 # HYDROSAFE
 
-Alat bantu untuk mengecek bahaya gas dan memilih sumber air sebelum mengebor sumur di Kabupaten Bangkalan.
+Pusat informasi air dan bahaya bawah tanah Kabupaten Bangkalan untuk warga, pemerintah desa, pelajar, dan peneliti.
 
 Web: https://tl-upnvjt.github.io/HYDROSAFE/
 
@@ -21,6 +21,15 @@ Web: https://tl-upnvjt.github.io/HYDROSAFE/
 | 3. Sumber air | Air apa yang sesuai untuk zona itu? | Matriks keputusan, hujan rata-rata | `kajian.html`, `kalkulator.html` | Tersedia, belum ditinjau ahli |
 | 4. Resapan | Di mana luapan hujan boleh diresapkan? | Peta gas, uji resap, muka air tanah | `kajian.html#resapan` | Penyaringan awal |
 | 5. Penerimaan | Apakah warga bersedia beralih? | Kuesioner, wawancara | `kajian.html#warga` | Alat tersedia, belum ada responden |
+
+## Yang berubah di versi 13
+
+Versi 13 menggabungkan mikrozonasi (versi 12) dengan fitur untuk umum dan akademik.
+
+1. **Beranda menurut peran:** warga, pemerintah desa, serta pelajar dan peneliti.
+2. **Halaman Data:** ringkasan 18 kecamatan, penyaring 281 desa, uji asumsi, dan unduhan CSV serta GeoJSON dengan arti kolom.
+3. **Tab Istilah** di halaman Metode.
+4. "Cek desa" berganti nama menjadi "Profil desa".
 
 ## Yang berubah di versi 11
 
@@ -55,7 +64,7 @@ Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 di
 2. Minta ahli atau petugas memeriksa hasilnya.
 3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
 4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
-5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-12` di `sw.js`.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-13` di `sw.js`.
 
 Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
 
