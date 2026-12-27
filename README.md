@@ -31,6 +31,8 @@ Versi 13 menggabungkan mikrozonasi (versi 12) dengan fitur untuk umum dan akadem
 3. **Tab Istilah** di halaman Metode.
 4. "Cek desa" berganti nama menjadi "Profil desa".
 
+Versi 14 memperbesar kembali peta mikrozonasi dan memperjelas kalimat pemicu geologi di Profil desa.
+
 ## Yang berubah di versi 11
 
 1. **Halaman baru Mikrozonasi.** Desa dibagi menjadi kotak 250 atau 500 m. Kotak berwarna hanya kalau ada uji di dalamnya. Titik dapat dicatat, diunduh (CSV dan GeoJSON), dan dimuat kembali.
@@ -64,7 +66,7 @@ Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 di
 2. Minta ahli atau petugas memeriksa hasilnya.
 3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
 4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
-5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-13` di `sw.js`.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-14` di `sw.js`.
 
 Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
 
