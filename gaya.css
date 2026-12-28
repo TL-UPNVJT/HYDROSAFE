@@ -194,3 +194,5 @@ body{padding-bottom:72px}}
 @media(min-width:700px){.meter3{grid-template-columns:repeat(3,1fr)}.cepat{grid-template-columns:repeat(4,1fr)}.cekbawah{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cekatas,.cekbawah{padding-left:20px;padding-right:20px}#cekhasil>.tombol2,#cekhasil>.bantu{padding:0 20px}.injeksi{padding:18px;gap:14px}.cepat{gap:10px}.cepat a{padding:10px 12px;font-size:.92rem}}
 @media(max-width:360px){.cepat a{padding:10px;gap:8px;font-size:.84rem}.alatkecil{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.cepat{grid-template-columns:minmax(0,1fr)}.cepat a{min-height:50px}}
+/* ---- versi 16: peta tapak ---- */
+#tapak .barisalat{margin:4px 0 14px}#tapak .barisalat .pilihan{margin:0}#tapak>h3{margin-top:26px}#ftapak button:disabled{opacity:.45;cursor:default}#tapak .tandadata{margin:0 0 14px}#petatapak{background:#E4ECEE}#petatapak .leaflet-interactive{cursor:pointer}

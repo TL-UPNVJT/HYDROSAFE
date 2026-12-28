@@ -22,6 +22,12 @@ Web: https://tl-upnvjt.github.io/HYDROSAFE/
 | 4. Resapan | Di mana luapan hujan boleh diresapkan? | Peta gas, uji resap, muka air tanah | `kajian.html#resapan` | Penyaringan awal |
 | 5. Penerimaan | Apakah warga bersedia beralih? | Kuesioner, wawancara | `kajian.html#warga` | Alat tersedia, belum ada responden |
 
+## Yang berubah di versi 16
+
+1. **Peta tapak** di halaman Mikrozonasi: petak 1, 2, 5, atau 10 m di sekitar satu patokan, untuk gas metana dan tekanan.
+2. **Perbandingan antartitik** menurut jarak, untuk menguji apakah gas sudah berbeda pada jarak 1 m.
+3. Lembar lapangan, muat CSV, dan unduhan GeoJSON per petak. Contohnya memakai data simulasi yang diberi tanda.
+
 ## Yang berubah di versi 15
 
 1. **Cek Sebelum Ngebor** di Beranda: pilih desa dan rencana kedalaman, lalu lihat status dan langkahnya.
@@ -77,7 +83,7 @@ Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 di
 2. Minta ahli atau petugas memeriksa hasilnya.
 3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
 4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
-5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-15` di `sw.js`.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-16` di `sw.js`.
 
 Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
 
