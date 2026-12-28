@@ -36,7 +36,7 @@ U.peringatan=function(kec){return U.teks("https://www.bmkg.go.id/alerts/nowcast/
  return[].slice.call(x.getElementsByTagName("item")).map(function(e){return{judul:isi(e,"title"),ket:isi(e,"description")}}).filter(function(p){return/Jawa Timur/i.test(p.judul)&&r.test(p.ket)})})};
 var gp=null;U.gempa=function(){return gp=gp||U.json("https://www.bmkg.go.id/publik/gempa/dirasakan").then(function(d){return d.Infogempa.gempa.map(function(q){var c=q.Coordinates.split(",").map(Number);return{lat:c[0],lng:c[1],m:q.Magnitude,t:q.Tanggal+", "+q.Jam,w:q.Wilayah,d:q.Kedalaman,r:q.Dirasakan}})}).catch(function(e){gp=null;throw e})};
 // ---- Laporan warga dari server Google Apps Script (hanya yang sudah diperiksa)
-U.JENIS=["Bau gas atau minyak","Air bergelembung atau mendesis","Semburan air, lumpur, atau gas","Sumur kering atau krisis air","Banjir atau genangan","Tanah retak atau longsor","Lainnya"];
+U.JENIS=["Bau gas atau minyak","Air bergelembung atau mendesis","Semburan air, lumpur, atau gas","Sumur kering atau krisis air","Banjir atau genangan","Tanah retak atau longsor","Lainnya","Air sumur tiba-tiba hangat"];
 U.server=function(){var u=(g.HYDROSAFE_PENGATURAN||{}).serverLaporan||"";return/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)?u:""};
 U.laporan=function(){return U.server()?U.json(U.server()).then(function(d){return(d.laporan||[]).filter(function(l){return U.desa(l.desa)>=0&&U.JENIS[l.jenis]})}):Promise.resolve([])};
 // ---- Peta dasar

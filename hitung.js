@@ -25,9 +25,9 @@ function dalamPoligon(lat,lng,geom){
    if((a[1]>lat)!==(b[1]>lat)&&lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])masuk=!masuk;}});return masuk;});}
 // ---- Algoritma rekomendasi (5 langkah) ----
 var REK={
- tunda:{teks:"Tunda pengeboran",pendek:"Tunda",warna:"#D3412E",arti:"Minta kajian ahli dulu dan pakai sumber air lain."},
- survei:{teks:"Survei geologi dulu",pendek:"Survei dulu",warna:"#F2A31B",arti:"Jangan mengebor sebelum ada pemeriksaan bawah tanah."},
- konsultasi:{teks:"Konsultasi dulu",pendek:"Konsultasi",warna:"#8799A0",arti:"Data belum cukup untuk menilai desa ini. Ini bukan tanda aman. Konsultasi dengan pemerintah desa dan ESDM sebelum mengebor."}};
+ tunda:{status:"Rawan tinggi",teks:"Tunda pengeboran",pendek:"Tunda",warna:"#D3412E",arti:"Minta kajian ahli dulu dan pakai sumber air lain."},
+ survei:{status:"Waspada",teks:"Survei geologi dulu",pendek:"Survei dulu",warna:"#F2A31B",arti:"Jangan mengebor sebelum ada pemeriksaan bawah tanah."},
+ konsultasi:{status:"Belum cukup data",teks:"Konsultasi dulu",pendek:"Konsultasi",warna:"#8799A0",arti:"Data belum cukup untuk menilai desa ini. Ini bukan tanda aman. Konsultasi dengan pemerintah desa dan ESDM sebelum mengebor."}};
 function jarakGaris(lat,lng,garis){var kx=111.32*Math.cos(lat*Math.PI/180),ky=110.57,m=Infinity;
  for(var i=1;i<garis.length;i++){var ax=(garis[i-1][1]-lng)*kx,ay=(garis[i-1][0]-lat)*ky,bx=(garis[i][1]-lng)*kx,by=(garis[i][0]-lat)*ky,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy));}return m;}
 function geologi(lat,lng,g){var f=g.geo.features.filter(function(x){return dalamPoligon(lat,lng,x.geometry);})[0],p=null,j=Infinity;
@@ -53,7 +53,7 @@ function metana(j,n){var b=BATAS_METANA[j];return n>=b[1]?["Bahaya","Jauhkan sem
 var MIKRO={
  bahaya:{teks:"Bahaya terukur",warna:"#D3412E",arti:"Jangan mengebor dan jangan meresapkan air. Jauhkan sumber api dan laporkan kepada BPBD serta Dinas ESDM."},
  waspada:{teks:"Ada petunjuk gas",warna:"#F2A31B",arti:"Tunda pengeboran. Minta uji ulang dan penilaian ahli."},
- nihil:{teks:"Gas tidak terdeteksi",warna:"#4C8DAE",arti:"Hanya berlaku pada titik, waktu, dan kedalaman yang diuji. Tetap konsultasi dengan Dinas ESDM sebelum mengebor."},
+ nihil:{teks:"Gas tidak terdeteksi",warna:"#3B9A5B",arti:"Hanya berlaku pada titik, waktu, dan kedalaman yang diuji. Tetap konsultasi dengan Dinas ESDM sebelum mengebor."},
  belum:{teks:"Belum diperiksa",warna:"#A9B7BC",arti:"Belum ada uji gas di kotak ini. Ini bukan tanda aman."}};
 // Satu titik: {lat,lng,tgl,j:"air"|"udara",n:angka|null,dalam:meter|null,tanda:0|1|2,lab:true|false}. tanda 1 = bau atau gelembung, 2 = semburan atau api
 function kelasTitik(p){var uji=typeof p.n==="number";

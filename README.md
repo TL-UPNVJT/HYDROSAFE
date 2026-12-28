@@ -22,6 +22,17 @@ Web: https://tl-upnvjt.github.io/HYDROSAFE/
 | 4. Resapan | Di mana luapan hujan boleh diresapkan? | Peta gas, uji resap, muka air tanah | `kajian.html#resapan` | Penyaringan awal |
 | 5. Penerimaan | Apakah warga bersedia beralih? | Kuesioner, wawancara | `kajian.html#warga` | Alat tersedia, belum ada responden |
 
+## Yang berubah di versi 15
+
+1. **Cek Sebelum Ngebor** di Beranda: pilih desa dan rencana kedalaman, lalu lihat status dan langkahnya.
+2. **Panel alat pantau** (`alat.html`): metana, tekanan, dan air hujan. Memakai data simulasi yang diberi tanda sampai `dataAlat` di `pengaturan.js` diisi.
+3. **Status warna:** merah rawan tinggi, kuning waspada, abu-abu belum cukup data. Hijau hanya untuk kotak mikrozonasi yang sudah diuji dan gasnya tidak terdeteksi.
+4. **Status panen dan injeksi air hujan hari ini** di halaman Hujan.
+5. **Lapor cepat** di Beranda dan tanda baru "Air sumur tiba-tiba hangat".
+6. **Hujan harian 2016-2025** bisa diunduh dari halaman Data.
+
+Web ini tidak memberi angka kedalaman aman karena belum ada uji gas yang mendukungnya.
+
 ## Yang berubah di versi 13
 
 Versi 13 menggabungkan mikrozonasi (versi 12) dengan fitur untuk umum dan akademik.
@@ -66,7 +77,7 @@ Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 di
 2. Minta ahli atau petugas memeriksa hasilnya.
 3. Salin titik yang disetujui ke `data-mikrozonasi.js`. Contoh bentuknya ada di berkas itu.
 4. Bulatkan koordinat menjadi tiga angka di belakang koma dan minta izin pemilik sumur, karena berkas ini terbuka untuk umum.
-5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-14` di `sw.js`.
+5. Naikkan nomor versi `?v=` di semua berkas HTML dan `sw.js`, serta nama `hydrosafe-15` di `sw.js`.
 
 Hasil yang diterbitkan hanya bisa menaikkan kehati-hatian rekomendasi desa. Hasil "tidak terdeteksi" tidak pernah melonggarkannya.
 
