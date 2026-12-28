@@ -2,7 +2,7 @@
 (function(g){
 "use strict";
 var U={},JAM=3600000;
-U.DT=function(){return{kejadian:g.HS_KEJADIAN,tetangga:g.HS_TETANGGA,geo:g.HS_GEO,patahan:g.HS_PATAHAN,langka:g.HS_LANGKA,kering:g.HS_KERING}};
+U.DT=function(){return{kejadian:g.HS_KEJADIAN,geo:g.HS_GEO,patahan:g.HS_PATAHAN,langka:g.HS_LANGKA,kering:g.HS_KERING}};
 U.ambil=function(k){try{return JSON.parse(localStorage.getItem("hs-"+k))}catch(e){return null}};
 U.simpan=function(k,v){try{localStorage.setItem("hs-"+k,JSON.stringify(v));return true}catch(e){return false}};
 U.aman=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
@@ -45,7 +45,7 @@ U.peta=function(id,o){var m=L.map(id,Object.assign({scrollWheelZoom:false,zoomSn
 U.google=function(lat,lng){return"https://www.google.com/maps/search/?api=1&query="+lat.toFixed(5)+","+lng.toFixed(5)};
 U.lokasi=function(ok,gagal){if(!navigator.geolocation)return gagal("Perangkat ini tidak mendukung lokasi.");navigator.geolocation.getCurrentPosition(function(p){ok(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},function(){gagal("Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau pilih desa dari daftar.")},{timeout:15000,enableHighAccuracy:true})};
 // Hasil uji lapangan yang sudah diterbitkan hanya boleh menaikkan kehati-hatian, tidak pernah menurunkannya
-U.rekDesa=function(i,DT){var d=g.HS_DESA[i],a=HS.analisis(d[2],d[3],d[1],DT||U.DT()),k=d[1]+"."+d[4];a.uji=HS.kelasSel((g.HS_MIKRO||[]).filter(function(p){return p.desa===k}));
+U.rekDesa=function(i,DT){var d=g.HS_DESA[i],a=HS.analisis(d[2],d[3],d[1],DT||U.DT(),null,d[0]),k=d[1]+"."+d[4];a.uji=HS.kelasSel((g.HS_MIKRO||[]).filter(function(p){return p.desa===k}));
  if(a.uji.kelas==="bahaya"&&a.rek!=="tunda"){a.rek="tunda";a.naik=true}else if(a.uji.kelas==="waspada"&&a.rek==="konsultasi"){a.rek="survei";a.naik=true}
  if(a.naik)a.hujan=true;return a};
 U.warnaRek=function(){var DT=U.DT();return g.HS_DESA.map(function(d,i){return U.rekDesa(i,DT)})};
@@ -63,6 +63,7 @@ if(bg.length){bar=document.createElement("div");bar.className="tabbagian";bar.in
  var dariHash=function(gulir){var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),x=t&&t.closest("[data-tab]");U.buka(x?x.id:bg[0].id,!!x&&gulir);return!!x};
  addEventListener("hashchange",function(){dariHash(true)});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)dariHash(true)});
  dariHash(false);addEventListener("load",function(){if(location.hash)dariHash(true)})}
+U.unduhCsv=function(nama,baris){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+baris.map(function(b){return b.map(function(x){x=String(x==null?"":x);return/[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(";")}).join("\r\n")],{type:"text/csv"}));a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
 g.U=U;
 // ---- Desa pilihan berlaku di semua halaman
 var bilah=document.getElementById("bilahdesa");

@@ -1,0 +1,13 @@
+// Dasbor: semua angka dihitung dari berkas data, tidak ada yang ditulis tangan
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},A=U.warnaRek(),K=HS_KEJADIAN,G=K.filter(function(k){return k.gas}),n=function(r){return A.filter(function(a){return a.rek===r}).length},sv=[];
+HS_SURVEI.forEach(function(s){s.desa.forEach(function(d){if(sv.indexOf(d)<0)sv.push(d)})});
+var geo=A.filter(function(a){return a.geo.formasi}).length,uji=(window.HS_MIKRO||[]).length;
+$("dangka").innerHTML=[[n("tunda"),"desa rawan tinggi","Ada kejadian tercatat di desa itu","tunda"],[n("survei"),"desa perlu investigasi","Ada alasan memeriksa, belum ada bukti gas","survei"],[n("konsultasi"),"desa belum cukup data","Bukan berarti aman","konsultasi"],[K.length,"kejadian terdokumentasi",G.length+" gas atau minyak, "+(K.length-G.length)+" semburan air"]].map(function(x){return'<div class="'+(x[3]||"")+'"><b>'+x[0]+"</b>"+x[1]+"<small>"+x[2]+"</small></div>"}).join("");
+$("dlengkap").innerHTML=[["Batuan di permukaan (peta resmi)",geo],["Survei air tanah (penelitian)",sv.length],["Kejadian tercatat (berita)",K.filter(function(k){return k.kab==="Bangkalan"}).length],["Uji gas lapangan",(function(){var o={};(window.HS_MIKRO||[]).forEach(function(p){o[p.desa]=1});return Object.keys(o).length})()]].map(function(x){return'<div class="brsd"><span>'+x[0]+'</span><i><em style="width:'+100*x[1]/A.length+'%"></em></i><b>'+x[1]+" dari "+A.length+" desa</b></div>"}).join("");
+var kc={};K.forEach(function(k){var j=k.kec+", "+k.kab;(kc[j]=kc[j]||[]).push(k)});var mx=Math.max.apply(0,Object.keys(kc).map(function(k){return kc[k].length}));
+$("dkec").innerHTML=Object.keys(kc).sort(function(a,b){return kc[b].length-kc[a].length||(a<b?-1:1)}).map(function(k){return'<div class="brsd"><span>'+k+'</span><i><em style="width:'+100*kc[k].length/mx+'%"></em></i><b>'+kc[k].length+"</b></div>"}).join("");
+$("ddalam").innerHTML=K.slice().sort(function(a,b){return a.dalam-b.dalam}).map(function(k){return'<div class="brsd '+(k.gas?k.jenis:"air")+'"><span>'+k.desa+", "+k.kab+'</span><i><em style="width:'+100*k.dalam/130+'%"></em></i><b>'+k.dalamTeks+"</b></div>"}).join("");
+$("dtabel").innerHTML="<table><thead><tr><th>Lokasi</th><th>Tanggal</th><th>Jenis</th><th>Kedalaman bor</th><th>Status data</th><th>Sumber</th></tr></thead><tbody>"+K.map(function(k){return"<tr><td><b>"+k.desa+"</b>, "+k.kec+", "+k.kab+"</td><td>"+k.tgl+"</td><td>"+(k.jenis==="minyak"?"Diduga minyak":k.gas?"Gas":"Air, tanpa gas")+"</td><td>"+k.dalamTeks+"</td><td>Laporan media</td><td>"+k.sumber.map(function(s){return'<a target="_blank" rel="noopener" href="'+s[1]+'">'+s[0]+"</a>"}).join(", ")+"</td></tr>"}).join("")+"</tbody></table>";
+})();

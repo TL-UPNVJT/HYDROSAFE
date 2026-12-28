@@ -7,7 +7,7 @@ function pasangan(k,d,ubah,kosong){U.isiKec($(k),kosong?"Pilih kecamatan":"");if
 function buatPeta(id,gaya,klik){var m=U.peta(id),l=HS_DESA.map(function(d,i){return L.polygon(U.cincin(i),gaya(i)).on("click",function(){klik&&klik(i)}).bindTooltip(function(){return d[0]+", "+U.kec(d[1]).nama+": "+gaya(i).ket},{sticky:true}).addTo(m)});L.geoJSON(HS_KEC,{interactive:false,style:{color:"#10262E",weight:1.4,fill:false,opacity:.7}}).addTo(m);return{m:m,segar:function(){l.forEach(function(x,i){x.setStyle(gaya(i))})},pas:function(){m.invalidateSize();m.fitBounds(L.geoJSON(HS_KEC).getBounds(),{padding:[4,4],animate:false})}}}
 var kotak=function(w,t){return'<li><span class="kotak" style="background:'+w+'"></span>'+t+"</li>"};
 // ---- 1. AHP
-var KR=["Jarak ke kejadian gas","Riwayat di kecamatan","Dekat patahan aktif","Batuan Formasi Ngrayong"],PS=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],P=U.ambil("ahp");if(!Array.isArray(P)||P.length!==6||!P.every(function(x){return x===Math.round(x)&&Math.abs(x)<=8}))P=[0,0,0,0,0,0];
+var KR=["Jarak ke kejadian gas","Kejadian tercatat di desa","Dekat patahan aktif","Batuan Formasi Ngrayong"],PS=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],P=U.ambil("ahp");if(!Array.isArray(P)||P.length!==6||!P.every(function(x){return x===Math.round(x)&&Math.abs(x)<=8}))P=[0,0,0,0,0,0];
 var ARTI={1:"sama penting",3:"sedikit lebih penting",5:"lebih penting",7:"jauh lebih penting",9:"mutlak lebih penting"},artinya=function(n){return ARTI[n]||"antara "+ARTI[n-1]+" dan "+ARTI[n+1]};
 // Nilai geser negatif berarti faktor kiri lebih penting
 function ahp(p){var M=KR.map(function(_,i){return KR.map(function(_,j){return 1})});PS.forEach(function(q,k){var s=Math.abs(p[k])+1,x=p[k]<=0?s:1/s;M[q[0]][q[1]]=x;M[q[1]][q[0]]=1/x});

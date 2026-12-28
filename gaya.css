@@ -196,3 +196,25 @@ body{padding-bottom:72px}}
 @media(max-width:360px){.cepat{grid-template-columns:minmax(0,1fr)}.cepat a{min-height:50px}}
 /* ---- versi 16: peta tapak ---- */
 #tapak .barisalat{margin:4px 0 14px}#tapak .barisalat .pilihan{margin:0}#tapak>h3{margin-top:26px}#ftapak button:disabled{opacity:.45;cursor:default}#tapak .tandadata{margin:0 0 14px}#petatapak{background:#E4ECEE}#petatapak .leaflet-interactive{cursor:pointer}
+
+/* Versi 17: cek risiko, sumber, dasbor */
+.gridrisiko,.duakartu{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.gridrisiko .kartu,.duakartu .kartu,.kartu.surat{display:block;margin:0;min-width:0}.gridrisiko .lebarpenuh{grid-column:1/-1}
+#hrisiko{scroll-margin-top:84px;outline:0}#hrisiko .cekhasil{margin-top:0}
+.faktor{list-style:none;padding:0;margin:0}.faktor li{padding:10px 0 10px 28px;border-top:1px solid var(--garis);margin:0;position:relative}.faktor li:first-child{border-top:0}
+.faktor li:before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;border-radius:4px;background:#8799A0}.faktor .naik:before{background:#D3412E}.faktor .perlu:before{background:#F2A31B}.faktor .kosong:before{background:#fff;box-shadow:inset 0 0 0 2px #8799A0}
+.rinci{margin:0}.rinci div{padding:10px 0;border-top:1px solid var(--garis)}.rinci div:first-child{border-top:0}.rinci dt{font-size:.88rem;color:var(--redup)}.rinci dd{margin:2px 0 0;font-weight:500}
+.grafdalam{width:100%;height:auto;display:block}.grafdalam text{font-size:14px;fill:#546B74}.grafdalam .t{font-weight:700;fill:#10262E}
+.garis.rencana{border-color:#0B748C;background:none;border-top:3px dashed #0B748C;height:0}
+.tabel.polos{box-shadow:none;padding:0}
+.brsd{display:grid;grid-template-columns:minmax(0,190px) 1fr auto;gap:12px;align-items:center;padding:7px 0;font-size:.94rem}.brsd i{height:16px;border-radius:5px;background:#E6EDEE;overflow:hidden}.brsd em{display:block;height:100%;background:#0B748C;border-radius:5px}.brsd b{white-space:nowrap;font-size:.9rem}
+.brsd.gas em{background:#B5301F}.brsd.minyak em{background:#7A5B12}
+.angka-besar.dstatus div{border-top:8px solid #0B748C}.angka-besar.dstatus .tunda{border-color:#D3412E}.angka-besar.dstatus .survei{border-color:#F2A31B}.angka-besar.dstatus .konsultasi{border-color:#8799A0}.angka-besar small{display:block;color:var(--redup);margin-top:4px}
+.daftarsumber{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin:18px 0}.daftarsumber article{background:#fff;border-radius:18px;box-shadow:var(--bayang);padding:18px 20px;min-width:0;overflow-wrap:anywhere}.daftarsumber article.sorot{outline:3px solid var(--air)}.daftarsumber h3{font-size:1.02rem;margin:8px 0 4px;line-height:1.35}.daftarsumber p{margin:.2rem 0}.daftarsumber dl{margin:10px 0 0;font-size:.9rem}.daftarsumber dl div{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:5px 0}.daftarsumber dt{color:var(--redup)}.daftarsumber dd{margin:0}
+.cap{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.82rem;font-weight:700;background:#E3EBEC;color:#10262E}.cap.resmi{background:#0B748C;color:#fff}.cap.penelitian{background:#CFE8EC}.cap.media{background:#F8D9A0}.cap.asumsi{background:#fff;box-shadow:inset 0 0 0 1.5px #8799A0}
+.surat pre{white-space:pre-wrap;font:inherit;font-size:.94rem;line-height:1.6;background:var(--dasar);border-radius:14px;padding:16px;margin:0 0 14px;max-height:460px;overflow:auto}
+.utama.tiga3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.gridrisiko,.duakartu,.utama.tiga3{grid-template-columns:minmax(0,1fr)}.brsd{grid-template-columns:1fr auto;gap:4px 10px}.brsd i{grid-column:1/-1;grid-row:2}}
+.h-risiko .kotakisi{padding:24px}.h-risiko .kotakisi .dua{margin:0}#hrisiko .cekhasil,#hrisiko .cekatas{border-radius:22px;overflow:hidden}
+@media(max-width:700px){.h-risiko .kotakisi{padding:18px}.tabel.tumpuk table,.tabel.tumpuk tbody,.tabel.tumpuk tr,.tabel.tumpuk td{display:block}.tabel.tumpuk thead{display:none}.tabel.tumpuk tr{padding:14px 0;border-bottom:1px solid var(--garis)}.tabel.tumpuk tr:last-child{border:0}.tabel.tumpuk td{border:0;padding:3px 0}.tabel.tumpuk td:nth-child(3):before{content:"Bukan berarti: ";font-weight:700}}
+@media print{.h-risiko .kalk,.h-risiko .kepala,.h-risiko #hrisiko .tombol2{display:none!important}.gridrisiko{display:block}}

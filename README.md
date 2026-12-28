@@ -22,6 +22,17 @@ Web: https://tl-upnvjt.github.io/HYDROSAFE/
 | 4. Resapan | Di mana luapan hujan boleh diresapkan? | Peta gas, uji resap, muka air tanah | `kajian.html#resapan` | Penyaringan awal |
 | 5. Penerimaan | Apakah warga bersedia beralih? | Kuesioner, wawancara | `kajian.html#warga` | Alat tersedia, belum ada responden |
 
+## Yang berubah di versi 17
+
+1. **Aturan merah diperbaiki.** Merah memerlukan bukti di desa itu sendiri: kejadian tercatat atau uji lapangan. Dekat atau satu kecamatan dengan kejadian hanya menghasilkan kuning. Hasilnya 3 rawan tinggi, 207 waspada, 71 belum cukup data (versi 16: 75, 149, 57).
+2. **Cek risiko titik** (`risiko.html`): desa atau koordinat, kedalaman, faktor, langkah, sumber, dan tingkat kepercayaan.
+3. **Dasbor** (`data.html#dasbor`): jumlah desa menurut status, kelengkapan data, sebaran, dan kedalaman kejadian.
+4. **Sumber** (`sumber.html`): status verifikasi, temuan batas kedalaman, dan permohonan data ESDM.
+5. **Peta:** titik survei air tanah, titik uji gas, dan sumber pada tiap kejadian.
+6. **Data baru** di `data-bukti.js`. Jangan mengisi angka tanpa dokumen.
+
+Batas kedalaman aman dari ESDM belum ditemukan, jadi web tidak menyebutkannya.
+
 ## Yang berubah di versi 16
 
 1. **Peta tapak** di halaman Mikrozonasi: petak 1, 2, 5, atau 10 m di sekitar satu patokan, untuk gas metana dan tekanan.
@@ -70,10 +81,11 @@ Versi 12 merapikan keterangan kotak di peta mikrozonasi.
 | Uji | Hasil |
 |---|---|
 | Kejadian yang disembunyikan dan dikenali kembali | 0 dari 3 |
-| Pemicu patahan ditiadakan | 106 dari 281 desa berubah (38%) |
-| Kejadian minyak tidak dihitung | 34 desa berubah (12%) |
-| Riwayat kecamatan ditiadakan | 25 desa berubah (9%) |
-| Gunung lumpur ikut dihitung | 17 desa berubah (6%) |
+| Pemicu patahan ditiadakan | 111 dari 281 desa berubah (40%) |
+| Batas kejadian 3 dan 10 km | 103 desa berubah (37%) |
+| Satu kecamatan ikut merah | 49 desa berubah (17%) |
+| Kejadian minyak tidak dihitung | 29 desa berubah (10%) |
+| Gunung lumpur ikut dihitung | 2 desa berubah (1%) |
 
 Model belum mampu mengenali lokasi baru. Karena itu uji lapangan pada tahap 2 diperlukan.
 
